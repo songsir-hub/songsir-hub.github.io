@@ -527,12 +527,9 @@ nav > div.flex-l.center.items-center.justify-between > a {
    文章页保持 center 48% 不变（原图玉璧圆盘顶在 21%、底座在 78%，48% 兼顾二者）。 */
 header.cover.bg-top { background-position: center 48% !important; }
 
-/* 首页/列表页 header（Song 11-30 调校）：博雅之璧取景上移，让圆盘顶部与上方天空多显示。
-   首页 header 同时带 bg-top 与 hero-home 两个类，需更高特异性才能覆盖上面的 bg-top 规则；
-   仅命中带 hero-home 的首页/列表页，文章页（无 hero-home）仍走 48% 不受影响。
-   可见区间：48%→原图 26%-71%（圆盘顶被切）；38%→原图 21%-66%（圆盘顶完整、天空增多）。 */
-header.cover.bg-top.hero-home { background-position: center 38% !important; }
-
+/* 首页/列表页 header（Song 11-30 二次修）：博雅之璧已裁成 2.415:1 宽幅（含完整雕塑），
+   与窗口比例匹配，无需再上移取景；删去旧的 38% 覆盖规则，回落到上面的 center 48%，
+   避免残留偏移把底座切掉。 */
 
 /* 单篇文章/关于页标题背景：桌面端与首页同为 75vh，让博雅之璧上下多露一点。
    用 :not(.hero-home) 排除首页/列表页，避免两条 min-height 规则互相覆盖；
