@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="博雅阅读器 1.5.0">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12262c"/>
+      <stop offset="0.55" stop-color="#1d4a49"/>
+      <stop offset="1" stop-color="#123b3a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5d78a"/>
+      <stop offset="1" stop-color="#cf9b3c"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1080" cy="100" r="160" fill="#ffffff" opacity="0.04"/>
+  <circle cx="110" cy="560" r="130" fill="#ffffff" opacity="0.03"/>
+
+  <!-- 手机：书页 + 朗读高亮 -->
+  <g filter="url(#soft)">
+    <rect x="140" y="120" width="350" height="400" rx="28" fill="#0b1c1f" stroke="#cf9b3c" stroke-width="4"/>
+    <rect x="156" y="140" width="318" height="360" rx="18" fill="#f6f3ea"/>
+    <text x="180" y="182" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="24" font-weight="700" fill="#1d4a49">第一章 · 归去来兮</text>
+    <rect x="180" y="202" width="270" height="2" fill="#d9cbb0"/>
+    <rect x="180" y="222" width="270" height="13" rx="6" fill="#9d9d93" opacity="0.55"/>
+    <rect x="180" y="248" width="250" height="13" rx="6" fill="#9d9d93" opacity="0.55"/>
+    <rect x="174" y="272" width="282" height="34" rx="6" fill="#f5d78a" opacity="0.85"/>
+    <rect x="180" y="281" width="238" height="13" rx="6" fill="#1d4a49" opacity="0.75"/>
+    <rect x="180" y="318" width="268" height="13" rx="6" fill="#9d9d93" opacity="0.55"/>
+    <rect x="180" y="344" width="205" height="13" rx="6" fill="#9d9d93" opacity="0.55"/>
+    <rect x="174" y="372" width="282" height="34" rx="6" fill="#f5d78a" opacity="0.45"/>
+    <rect x="180" y="381" width="180" height="13" rx="6" fill="#1d4a49" opacity="0.55"/>
+    <rect x="180" y="420" width="230" height="13" rx="6" fill="#9d9d93" opacity="0.55"/>
+    <rect x="180" y="452" width="128" height="13" rx="6" fill="#9d9d93" opacity="0.55"/>
+    <rect x="156" y="468" width="318" height="32" rx="0" fill="#0b1c1f" opacity="0.92"/>
+    <circle cx="188" cy="484" r="9" fill="url(#gold)"/>
+    <rect x="210" y="480" width="120" height="8" rx="4" fill="#cf9b3c" opacity="0.8"/>
+    <rect x="350" y="480" width="100" height="8" rx="4" fill="#ffffff" opacity="0.25"/>
+  </g>
+
+  <!-- 音波 -->
+  <g fill="url(#gold)">
+    <rect x="540" y="292" width="11" height="46" rx="5"/>
+    <rect x="564" y="270" width="11" height="90" rx="5"/>
+    <rect x="588" y="244" width="11" height="142" rx="5"/>
+    <rect x="612" y="276" width="11" height="78" rx="5"/>
+    <rect x="636" y="256" width="11" height="118" rx="5"/>
+    <rect x="660" y="222" width="11" height="186" rx="5"/>
+    <rect x="684" y="268" width="11" height="94" rx="5"/>
+    <rect x="708" y="246" width="11" height="138" rx="5"/>
+    <rect x="732" y="284" width="11" height="62" rx="5"/>
+  </g>
+
+  <!-- 标题 -->
+  <text x="540" y="150" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="62" font-weight="700" fill="#f7f4ec">博雅阅读器</text>
+  <text x="546" y="208" font-family="'Helvetica Neue',Arial,sans-serif" font-size="34" font-weight="600" fill="url(#gold)" letter-spacing="6">1.5.0</text>
+  <text x="542" y="452" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="26" fill="#d8e4dc">一百多 KB · 本地阅读 · 朗读跟随</text>
+  <text x="542" y="494" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="22" fill="#a9bdb4">EPUB · HTML · DOCX · TXT</text>
+
+  <!-- 印章式署名 -->
+  <g transform="translate(1060,520)">
+    <rect x="-58" y="-42" width="116" height="84" rx="6" fill="none" stroke="#cf9b3c" stroke-width="3"/>
+    <text x="0" y="-6" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="26" fill="#cf9b3c" text-anchor="middle">松朗</text>
+    <text x="0" y="26" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" fill="#cf9b3c" text-anchor="middle">制图</text>
+  </g>
+</svg>
