@@ -523,9 +523,15 @@ nav > div.flex-l.center.items-center.justify-between > a {
   .hero-home > div { min-height: 60vh; }
 }
 
-/* 单篇文章页 header：博雅之璧居中取景，避免 bg-top 只露天空切掉底座（与首页/列表一致）。
-   首页/列表页本就 center 48%，无影响。 */
+/* 单篇文章页 header：博雅之璧居中取景，避免 bg-top 只露天空切掉底座。
+   文章页保持 center 48% 不变（原图玉璧圆盘顶在 21%、底座在 78%，48% 兼顾二者）。 */
 header.cover.bg-top { background-position: center 48% !important; }
+
+/* 首页/列表页 header（Song 11-30 调校）：博雅之璧取景上移，让圆盘顶部与上方天空多显示。
+   首页 header 同时带 bg-top 与 hero-home 两个类，需更高特异性才能覆盖上面的 bg-top 规则；
+   仅命中带 hero-home 的首页/列表页，文章页（无 hero-home）仍走 48% 不受影响。
+   可见区间：48%→原图 26%-71%（圆盘顶被切）；38%→原图 21%-66%（圆盘顶完整、天空增多）。 */
+header.cover.bg-top.hero-home { background-position: center 38% !important; }
 
 
 /* 单篇文章/关于页标题背景：桌面端与首页同为 75vh，让博雅之璧上下多露一点。
@@ -553,4 +559,13 @@ header.cover.bg-top { background-position: center 48% !important; }
    如再要更高/更低，直接改此 padding-top（1.5rem=太高 / 4rem=太低 / 2.75rem=居中）。 */
 @media screen and (min-width: 60em) {
   header.cover > div > div.tc-l { padding-top: 2.75rem !important; }
+}
+
+/* 首页简介后的博雅之璧署名（Song 11-30）：淡色小字，交代作品出处与拍摄归属，不抢正文。 */
+.boya-credit {
+  display: block;
+  margin-top: .55rem;
+  font-size: .82rem;
+  color: #8a8578;
+  letter-spacing: .02em;
 }
