@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="300" viewBox="0 0 660 300" font-family="-apple-system,Segoe UI,Roboto,Microsoft YaHei,sans-serif">
+<rect width="660" height="300" fill="#ffffff"/>
+<text x="14" y="18" fill="#1f2d3d" font-size="12" font-weight="700">两天两次方向对调：费半与 A 股科创50 的涨跌符号完全相反（%）</text>
+<line x1="470.0" y1="112.3" x2="470.0" y2="196.7" stroke="#b8c4ce" stroke-width="1.2"/>
+<text x="470.0" y="209.7" fill="#33414f" font-size="10.5" text-anchor="middle">0</text>
+<rect x="470.0" y="122.3" width="124.0" height="11.5" fill="#cf1322" rx="1.5"/>
+<text x="600.0" y="132.1" fill="#cf1322" font-size="11.5" font-weight="700" text-anchor="start">+4.71%</text>
+<text x="168.0" y="132.1" fill="#33414f" font-size="11.5" text-anchor="end">12/01 费半</text>
+<rect x="376.8" y="142.0" width="93.2" height="11.5" fill="#237804" rx="1.5"/>
+<text x="370.8" y="151.7" fill="#237804" font-size="11.5" font-weight="700" text-anchor="end">-3.54%</text>
+<text x="168.0" y="151.7" fill="#33414f" font-size="11.5" text-anchor="end">12/01 科创50</text>
+<rect x="391.0" y="161.6" width="79.0" height="11.5" fill="#237804" rx="1.5"/>
+<text x="385.0" y="171.3" fill="#237804" font-size="11.5" font-weight="700" text-anchor="end">-3.00%</text>
+<text x="168.0" y="171.3" fill="#33414f" font-size="11.5" text-anchor="end">12/02 费半</text>
+<rect x="470.0" y="181.2" width="50.0" height="11.5" fill="#cf1322" rx="1.5"/>
+<text x="526.0" y="190.9" fill="#cf1322" font-size="11.5" font-weight="700" text-anchor="start">+1.90%</text>
+<text x="168.0" y="190.9" fill="#33414f" font-size="11.5" text-anchor="end">12/02 科创50</text>
+</svg>
