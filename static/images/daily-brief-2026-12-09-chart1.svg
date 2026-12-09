@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="300" viewBox="0 0 660 300" font-family="-apple-system,Segoe UI,Roboto,Microsoft YaHei,sans-serif">
+<rect width="660" height="300" fill="#ffffff"/>
+<text x="14" y="18" fill="#1f2d3d" font-size="12" font-weight="700">12 月 8 日 A 股：12/07 的顺序整个倒了过来（%）</text>
+<text x="646" y="18" fill="#33414f" font-size="10.5" text-anchor="end">昨日跌得最狠的今日涨得最多；唯一收绿的是被抽血的防御两头</text>
+<line x1="66.0" y1="248.0" x2="640.0" y2="248.0" stroke="#d9e1e8" stroke-width="1"/>
+<text x="60.0" y="252.0" fill="#33414f" font-size="11" text-anchor="end">0</text>
+<line x1="66.0" y1="208.8" x2="640.0" y2="208.8" stroke="#d9e1e8" stroke-width="1"/>
+<text x="60.0" y="212.8" fill="#33414f" font-size="11" text-anchor="end">1</text>
+<line x1="66.0" y1="169.6" x2="640.0" y2="169.6" stroke="#d9e1e8" stroke-width="1"/>
+<text x="60.0" y="173.6" fill="#33414f" font-size="11" text-anchor="end">2</text>
+<line x1="66.0" y1="130.4" x2="640.0" y2="130.4" stroke="#d9e1e8" stroke-width="1"/>
+<text x="60.0" y="134.4" fill="#33414f" font-size="11" text-anchor="end">3</text>
+<line x1="66.0" y1="91.2" x2="640.0" y2="91.2" stroke="#d9e1e8" stroke-width="1"/>
+<text x="60.0" y="95.2" fill="#33414f" font-size="11" text-anchor="end">4</text>
+<line x1="66.0" y1="52.0" x2="640.0" y2="52.0" stroke="#d9e1e8" stroke-width="1"/>
+<text x="60.0" y="56.0" fill="#33414f" font-size="11" text-anchor="end">5</text>
+<line x1="66.0" y1="248.0" x2="640.0" y2="248.0" stroke="#b8c4ce" stroke-width="1.2"/>
+<rect x="86.9" y="285.6" width="41.2" height="-37.6" fill="#0b5cab" rx="2"/>
+<text x="107.5" y="277.6" fill="#1f2d3d" font-size="12.5" text-anchor="middle" font-weight="700">-0.96</text>
+<text x="107.5" y="266" fill="#33414f" font-size="11" text-anchor="middle">银行</text>
+<rect x="157.9" y="316.2" width="41.2" height="-68.2" fill="#0b5cab" rx="2"/>
+<text x="178.5" y="308.2" fill="#1f2d3d" font-size="12.5" text-anchor="middle" font-weight="700">-1.74</text>
+<text x="178.5" y="266" fill="#33414f" font-size="11" text-anchor="middle">白酒</text>
+<rect x="228.9" y="228.8" width="41.2" height="19.2" fill="#0b5cab" rx="2"/>
+<text x="249.5" y="220.8" fill="#1f2d3d" font-size="12.5" text-anchor="middle" font-weight="700">0.49</text>
+<text x="249.5" y="266" fill="#33414f" font-size="11" text-anchor="middle">上证50</text>
+<rect x="299.9" y="214.3" width="41.2" height="33.7" fill="#0b5cab" rx="2"/>
+<text x="320.5" y="206.3" fill="#1f2d3d" font-size="12.5" text-anchor="middle" font-weight="700">0.86</text>
+<text x="320.5" y="266" fill="#33414f" font-size="11" text-anchor="middle">沪深300</text>
+<rect x="370.9" y="205.7" width="41.2" height="42.3" fill="#0b5cab" rx="2"/>
+<text x="391.5" y="197.7" fill="#1f2d3d" font-size="12.5" text-anchor="middle" font-weight="700">1.08</text>
+<text x="391.5" y="266" fill="#33414f" font-size="11" text-anchor="middle">上证指数</text>
+<rect x="441.9" y="188.8" width="41.2" height="59.2" fill="#0b5cab" rx="2"/>
+<text x="462.5" y="180.8" fill="#1f2d3d" font-size="12.5" text-anchor="middle" font-weight="700">1.51</text>
+<text x="462.5" y="266" fill="#33414f" font-size="11" text-anchor="middle">创业板指</text>
+<rect x="512.9" y="136.3" width="41.2" height="111.7" fill="#0b5cab" rx="2"/>
+<text x="533.5" y="128.3" fill="#1f2d3d" font-size="12.5" text-anchor="middle" font-weight="700">2.85</text>
+<text x="533.5" y="266" fill="#33414f" font-size="11" text-anchor="middle">科创50</text>
+<rect x="583.9" y="101.0" width="41.2" height="147.0" fill="#0b5cab" rx="2"/>
+<text x="604.5" y="93.0" fill="#1f2d3d" font-size="12.5" text-anchor="middle" font-weight="700">3.75</text>
+<text x="604.5" y="266" fill="#33414f" font-size="11" text-anchor="middle">北证50</text>
+<text x="76" y="40" fill="#33414f" font-size="11">单位：%</text>
+</svg>
