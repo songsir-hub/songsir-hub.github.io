@@ -192,29 +192,35 @@ enableRobotsTXT = true
   weight = 41
 
 [[menus.main]]
-  name = '博雅阅读器'
+  name = '博雅阅读 · 桌面版'
+  parent = '博雅作品'
+  url = '/boya/#desktop'
+  weight = 42
+
+[[menus.main]]
+  name = '博雅阅读器 · 安卓'
   parent = '博雅作品'
   url = '/boya/#reader'
-  weight = 42
+  weight = 43
 
 [[menus.main]]
   name = '博雅有声书库'
   parent = '博雅作品'
   url = '/boya/#library'
-  weight = 43
+  weight = 44
 
 [[menus.main]]
   name = '在线点读'
   parent = '博雅作品'
   url = '/nce/'
-  weight = 44
+  weight = 45
 
 # 顶级直链（无 parent，site-navigation.html 的 else 分支渲染为 nav-link）
 
 [[menus.main]]
   name = '搜索'
   url = '/search/'
-  weight = 45
+  weight = 46
 
 [[menus.main]]
   name = '关于'
