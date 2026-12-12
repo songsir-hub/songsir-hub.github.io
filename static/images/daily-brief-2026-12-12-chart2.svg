@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="300" viewBox="0 0 660 300" font-family="-apple-system,Segoe UI,Roboto,Microsoft YaHei,sans-serif">
+<rect width="660" height="300" fill="#ffffff"/>
+<text x="14" y="18" fill="#1f2d3d" font-size="12" font-weight="700">12 月 11 日：油价崩跌 6%，能源股同步下挫（%）</text>
+<line x1="470.0" y1="92.7" x2="470.0" y2="216.3" stroke="#b8c4ce" stroke-width="1.2"/>
+<text x="470.0" y="229.3" fill="#33414f" font-size="10.5" text-anchor="middle">0</text>
+<rect x="288.2" y="102.7" width="181.8" height="11.5" fill="#237804" rx="1.5"/>
+<text x="282.2" y="112.5" fill="#237804" font-size="11.5" font-weight="700" text-anchor="end">-6.06%</text>
+<text x="168.0" y="112.5" fill="#33414f" font-size="11.5" text-anchor="end">WTI 原油</text>
+<rect x="282.5" y="122.3" width="187.5" height="11.5" fill="#237804" rx="1.5"/>
+<text x="276.5" y="132.1" fill="#237804" font-size="11.5" font-weight="700" text-anchor="end">-6.25%</text>
+<text x="168.0" y="132.1" fill="#33414f" font-size="11.5" text-anchor="end">布伦特原油</text>
+<rect x="230.0" y="141.9" width="240.0" height="11.5" fill="#237804" rx="1.5"/>
+<text x="224.0" y="151.7" fill="#237804" font-size="11.5" font-weight="700" text-anchor="end">-8.00%</text>
+<text x="168.0" y="151.7" fill="#33414f" font-size="11.5" text-anchor="end">哈里伯顿</text>
+<rect x="320.0" y="161.6" width="150.0" height="11.5" fill="#237804" rx="1.5"/>
+<text x="314.0" y="171.3" fill="#237804" font-size="11.5" font-weight="700" text-anchor="end">-5.00%</text>
+<text x="168.0" y="171.3" fill="#33414f" font-size="11.5" text-anchor="end">雪佛龙</text>
+<rect x="320.0" y="181.2" width="150.0" height="11.5" fill="#237804" rx="1.5"/>
+<text x="314.0" y="190.9" fill="#237804" font-size="11.5" font-weight="700" text-anchor="end">-5.00%</text>
+<text x="168.0" y="190.9" fill="#33414f" font-size="11.5" text-anchor="end">埃克森美孚</text>
+<rect x="350.0" y="200.8" width="120.0" height="11.5" fill="#237804" rx="1.5"/>
+<text x="344.0" y="210.5" fill="#237804" font-size="11.5" font-weight="700" text-anchor="end">-4.00%</text>
+<text x="168.0" y="210.5" fill="#33414f" font-size="11.5" text-anchor="end">西方石油</text>
+</svg>
