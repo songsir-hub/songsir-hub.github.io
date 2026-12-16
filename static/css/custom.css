@@ -516,31 +516,28 @@ nav > div.flex-l.center.items-center.justify-between > a {
 }
 
 
-/* 首页 hero：加高 + 背景图居中取景（博雅之璧：玉璧+底座均显示；遮罩铺满，与博雅高科一致） */
-.hero-home { background-position: center 48% !important; }
-.hero-home > div { min-height: 75vh; }
+/* ============================================================
+   博雅之璧 hero 自适应取景（Song 12-16 根治）
+   背景图 background.jpg = 2560x1060，宽高比 2.415:1；雕塑主体在纵向 21%~78%。
+   旧写法 min-height:75vh + 取景 center 48%：容器高度随视口高度变化，
+   导致 cover 的 48% 落点漂移——同一份代码在不同窗口高度下顶部/底座时隐时现。
+   根治：容器高度改由宽度驱动（vw），与图片同比例，cover 不再上下裁切；
+   取景回 center center（容器已接近图片比例，居中即全露）。
+   38vw = 图片等比高度 41.4vw 再压缩约 8%（雕塑上下本就是留白，压后仍全露）。
+   max(.,35rem/60vh) 为内容高度兜底，防止矮屏挤压标题；窄屏物理上无法全露宽幅图，
+   纵向仍保住顶部+底座，属正常裁切。
+   ============================================================ */
+.hero-home { background-position: center center !important; }
+.hero-home > div { min-height: max(38vw, 35rem); }
 @media screen and (max-width: 768px) {
-  .hero-home > div { min-height: 60vh; }
+  .hero-home > div { min-height: max(38vw, 60vh); }
 }
 
-/* 单篇文章页 header：博雅之璧居中取景，避免 bg-top 只露天空切掉底座。
-   文章页保持 center 48% 不变（原图玉璧圆盘顶在 21%、底座在 78%，48% 兼顾二者）。 */
-header.cover.bg-top { background-position: center 48% !important; }
-
-/* 首页/列表页 header（Song 11-30 二次修）：博雅之璧已裁成 2.415:1 宽幅（含完整雕塑），
-   与窗口比例匹配，无需再上移取景；删去旧的 38% 覆盖规则，回落到上面的 center 48%，
-   避免残留偏移把底座切掉。 */
-
-/* 单篇文章/关于页标题背景：桌面端与首页同为 75vh，让博雅之璧上下多露一点。
-   用 :not(.hero-home) 排除首页/列表页，避免两条 min-height 规则互相覆盖；
-   矮屏（1366x768、系统缩放 125% 等）下 75vh 会小于内容自然高（约 457px），
-   min-height 作为下限会被吃掉，故补 max(75vh, 35rem) 保证仍有可见增量；
-   移动端缩放后图高本就小于容器高，加高只会加剧左右裁切，故限定 >=769px
-   （首页的移动端 60vh 规则不跟随）。取景仍为 center 48%，不动。 */
+/* 单篇文章/关于页 header：与首页同策略，避免 bg-top 只露天空切掉底座 */
+header.cover.bg-top { background-position: center center !important; }
 @media screen and (min-width: 769px) {
   header.cover.bg-top:not(.hero-home) > div {
-    min-height: 75vh;
-    min-height: max(75vh, 35rem);
+    min-height: max(38vw, 35rem);
   }
 }
 
