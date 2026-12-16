@@ -566,3 +566,103 @@ header.cover.bg-top { background-position: center 48% !important; }
   color: #8a8578;
   letter-spacing: .02em;
 }
+
+
+/* ============================================================
+   首页分栏目紧凑橱窗（Song 12-16）
+   - 经济动态：每日简报 3 篇大图 + 宏观周报 1 篇紧凑行
+   - 其余栏目：每栏目标题 + 3 篇紧凑标题列表，两列网格
+   - 目的：首页不再被日更简报刷屏，其他栏目得到展示
+   ============================================================ */
+.showcase-heading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 1.2rem;
+  padding-bottom: .4rem;
+  border-bottom: 2px solid #cfc9bb;
+}
+.showcase-weekly {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin: 0 0 .6rem;
+  padding: .7rem .9rem;
+  border: 1px solid #e0dbcf;
+  border-left: 3px solid #8a8578;
+  border-radius: 4px;
+  background: #faf8f3;
+  line-height: 1.5;
+}
+.showcase-badge {
+  flex: none;
+  font-size: .78rem;
+  color: #fff;
+  background: #6b6558;
+  padding: .1rem .5rem;
+  border-radius: 3px;
+}
+.showcase-date {
+  flex: none;
+  margin-left: auto;
+  font-size: .8rem;
+  color: #8a8578;
+  white-space: nowrap;
+}
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem 1.8rem;
+  margin-top: 2.2rem;
+}
+.showcase-block { min-width: 0; }
+.showcase-block-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 .55rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid #ded8cc;
+}
+.showcase-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.showcase-item {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  padding: .32rem 0;
+  line-height: 1.45;
+  font-size: .95rem;
+  border-bottom: 1px dotted #e6e1d6;
+}
+.showcase-item a { min-width: 0; }
+.showcase-item .showcase-date { font-size: .78rem; }
+.showcase-more { margin: .5rem 0 0; font-size: .85rem; }
+.showcase-more a { color: #6b6558; }
+@media (max-width: 760px) {
+  .showcase-grid { grid-template-columns: 1fr; }
+  .showcase-date { margin-left: 0; }
+}
+
+/* 文章页底部"本栏目更多文章" */
+.article-more {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid #cfc9bb;
+}
+.article-more-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 .6rem;
+}
+.article-more-list { list-style: none; margin: 0; padding: 0; }
+.article-more-item {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  padding: .3rem 0;
+  border-bottom: 1px dotted #e6e1d6;
+  line-height: 1.45;
+}

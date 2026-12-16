@@ -13,6 +13,28 @@
     <div class="post-content lh-copy">
       {{ .Content }}
     </div>
+
+    {{/* 本栏目更多文章：同分类、排除当前页、日期倒序取 5 篇；让首页隐藏的旧文可从文章内进入 */}}
+    {{- $cats := .Params.categories -}}
+    {{ with $cats }}
+      {{- $cur := $.RelPermalink -}}
+      {{- $same := where site.RegularPages "Params.categories" "intersect" $cats -}}
+      {{- $same = where $same "RelPermalink" "ne" $cur -}}
+      {{- $same = sort $same "Date" "desc" -}}
+      {{ with first 5 $same }}
+      <nav class="article-more">
+        <h2 class="article-more-title">本栏目更多文章</h2>
+        <ul class="article-more-list">
+          {{ range . }}
+          <li class="article-more-item">
+            <a class="link black dim" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <time class="showcase-date">{{ .Date.Format "01-02" }}</time>
+          </li>
+          {{ end }}
+        </ul>
+      </nav>
+      {{ end }}
+    {{ end }}
   </article>
 
   {{/* 听全文：纯前端浏览器朗读，无需预生成音频；?v= 版本戳强制破缓存，每次改 listen.js 后 bump 该号 */}}

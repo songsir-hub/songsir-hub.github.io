@@ -1,57 +1,64 @@
 {{ define "main" }}
 
-  {{- $config := site.Params.ananke.home -}}
-  {{- $text_alignment := "tc-l" -}}
-  {{- if eq $config.content_alignment "left" -}}
-    {{- $text_alignment = "tl-l" -}}
-  {{- else if eq $config.content_alignment "right" -}}
-    {{- $text_alignment = "tr-l" -}}
-  {{- end -}}
-
-  {{/* 首页欢迎词：专属类 home-welcome，宽度/缩进/对齐由 custom.css 控制，与文章页(article.post)一致 */}}
+  {{/* 首页欢迎词 */}}
   <article class="home-welcome cf ph3 ph5-l pv3 pv4-l f4 tl lh-copy nested-links {{ $.Param "text_color" | compare.Default "mid-gray" }}">
     {{ .Content }}
   </article>
 
-  {{/* Define a section to pull recent posts from. For Hugo 0.20 this will default to the section with the most number of pages. */}}
-  {{ $mainSections := site.Params.mainSections | compare.Default (collections.Slice "post") }}
-  {{ $show_recent_posts := site.Params.ananke.show_recent_posts }}
-  {{ $section := collections.Where $.Site.RegularPages "Section" "in" $mainSections }}
-  {{ $section_count := len $section }}
+  {{/* 经济动态：每日简报 3 篇（大图）+ 宏观周报 1 篇（紧凑），均按标签精确筛选、日期倒序 */}}
+  {{- $daily := sort (where site.RegularPages "Params.tags" "intersect" (slice "每日简报")) "Date" "desc" -}}
+  {{- $weekly := sort (where site.RegularPages "Params.tags" "intersect" (slice "宏观周报")) "Date" "desc" -}}
 
-  {{ if and ($show_recent_posts) (compare.Ge $section_count 1) }}
-    <div class="pa3 pa4-ns w-100 w-70-ns center">
-      {{ $n_posts := $.Param "recent_posts_number" | compare.Default 3 }}
+  <div class="pa3 pa4-ns w-100 w-70-ns center">
 
-      <section class="w-100 mw8">
-        {{/* Range through the first $n_posts items of the section */}}
-        {{ range (collections.First $n_posts $section) }}
-          <div class="w-100 mb4 relative">
-            {{ .Render "summary-with-image" }}
-          </div>
-        {{ end }}
-      </section>
+    {{ if or $daily $weekly }}
+    <section class="w-100 mw8 showcase-hero">
+      <h1 class="f3 showcase-heading">经济动态</h1>
 
-      {{ if compare.Ge $section_count (math.Add $n_posts 1) }}
-        <section class="w-100 more-posts">
-          <h1 class="f3">{{ lang.Translate "more" }}</h1>
-          {{/* 用 3 列网格（标题|◆|标题）把"一对标题+中间菱形"绑成一行，
-               ◆ 是真实 <span>，确定性地只在两个标题之间，永不出现在行首/行尾。 */}}
-          {{ $more := collections.First 4 (collections.After $n_posts $section) }}
-          {{ $last := sub (len $more) 1 }}
-          <div class="more-grid">
-            {{ range $i, $p := $more }}
-              <h2 class="f5 fw4 more-title">
-                <a href="{{ $p.RelPermalink }}" class="link black dim">
-                  {{ $p.Title }}
-                </a>
-              </h2>
-              {{ if and (eq (mod $i 2) 0) (lt $i $last) }}<span class="more-sep" aria-hidden="true">&#9670;</span>{{ end }}
-            {{ end }}
-          </div>
-        </section>
+      {{ range first 3 $daily }}
+        <div class="w-100 mb4 relative">{{ .Render "summary-with-image" }}</div>
       {{ end }}
 
-    </div>
-  {{ end }}
+      {{- $wk := first 1 $weekly -}}
+      {{ with index $wk 0 }}
+        <div class="showcase-weekly">
+          <span class="showcase-badge">宏观周报</span>
+          <a class="link black dim" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <time class="showcase-date">{{ .Date.Format "2006-01-02" }}</time>
+        </div>
+      {{ end }}
+
+      <p class="showcase-more"><a class="link" href="/categories/经济发展/">查看全部经济动态 →</a></p>
+    </section>
+    {{ end }}
+
+    {{/* 其余栏目紧凑橱窗：每个栏目 3 篇，按菜单业务顺序。
+         显示名硬编码（与菜单一致），URL 用 taxonomy 真实 slug（it应用→小写）。
+         注意：site.Taxonomies.categories 的 key 是大写转小写的 slug，故 IT应用 的 key 是 it应用。 */}}
+    {{- $order := slice "科技前沿" "it应用" "科技述评" "科创万象" "东夷莱夷" "古文品鉴" "沽河文化" "名篇品鉴" "文化博览" "诗词歌赋" "学习教育" "健康管理" "生活智慧" "认知觉醒" -}}
+    {{- $names := dict "科技前沿" "科技前沿" "it应用" "AI(SI)与IT" "科技述评" "科技述评" "科创万象" "科创万象" "东夷莱夷" "东夷莱夷" "古文品鉴" "古文品鉴" "沽河文化" "沽河文化" "名篇品鉴" "名篇品鉴" "文化博览" "文化博览" "诗词歌赋" "诗词歌赋" "学习教育" "学习教育" "健康管理" "健康管理" "生活智慧" "生活智慧" "认知觉醒" "认知觉醒" -}}
+    <section class="showcase-grid">
+      {{ range $slug := $order }}
+        {{- $tax := index site.Taxonomies.categories $slug -}}
+        {{ with $tax }}
+          {{- $pages := sort .Pages "Date" "desc" -}}
+          {{ with first 3 $pages }}
+          <div class="showcase-block">
+            <h2 class="showcase-block-title"><a class="link black dim" href="{{ $tax.Page.RelPermalink }}">{{ index $names $slug }}</a></h2>
+            <ul class="showcase-list">
+              {{ range . }}
+              <li class="showcase-item">
+                <a class="link black dim" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                <time class="showcase-date">{{ .Date.Format "01-02" }}</time>
+              </li>
+              {{ end }}
+            </ul>
+            <p class="showcase-more"><a class="link" href="{{ $tax.Page.RelPermalink }}">更多 →</a></p>
+          </div>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    </section>
+
+  </div>
 {{ end }}
