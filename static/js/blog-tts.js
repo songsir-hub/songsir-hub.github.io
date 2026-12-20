@@ -212,7 +212,18 @@
          这是"首段读两遍"的根治手段——无论是安卓 visibilitychange 误触、
          引擎重复回调，还是事件重复绑定，都无法再让同一句被 speak 两次。 */
       if (s.activeUtt) { dbg('[blocked dup idx=' + s.idx + ']\n'); return; }
-      var voice = (voiceOverride && voiceOverride.lang === s.lang) ? voiceOverride : pickVoice(s.lang);
+      /* 音色匹配放宽：语言按前缀比较（zh / zh-CN / zh-Hans 视为同族），
+         避免下拉里大量音色因 lang 标签不规范或跨语言而被静默忽略、表现为"选了没反应"。
+         ① 所选音色与当前按钮语言同族 → 直接采用；
+         ② 不同族但系统没有该语言族的默认音色 → 也采用所选（保证有声）；
+         ③ 不同族且系统有该语言族音色 → 用默认，避免拿英文音色硬读中文段。 */
+      var defVoice = pickVoice(s.lang);
+      var voice = defVoice;
+      if (voiceOverride) {
+        var vbase = ((voiceOverride.lang || '').split(/[-_]/)[0] || '').toLowerCase();
+        var sbase = s.lang.toLowerCase();
+        if (vbase && (vbase === sbase || !defVoice)) voice = voiceOverride;
+      }
       var text = chunks[s.idx].text;
       var u = new window.SpeechSynthesisUtterance(text);
       u.lang = (voice && voice.lang) || (s.lang === 'en' ? 'en-US' : 'zh-CN');
@@ -436,8 +447,10 @@
   voiceSel.addEventListener('change', function () {
     var v = voiceSel.value;
     if (!v) { voiceOverride = null; return; }
-    var parts = v.split('|');
-    voiceOverride = (window.speechSynthesis.getVoices() || []).filter(function (x) { return x.name === parts[0]; })[0] || null;
+    /* 按 name|lang 精确找回所选音色对象（旧写法 split('|') 在音色名本身含 | 时会取错） */
+    var all = window.speechSynthesis.getVoices() || [];
+    var decoded = decodeURIComponent(v);
+    voiceOverride = all.filter(function (x) { return (x.name + '|' + x.lang) === decoded; })[0] || null;
   });
   populateVoices();
   if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
