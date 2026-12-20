@@ -379,16 +379,35 @@
     var pool = vs.filter(function (v) { return new RegExp('^' + lang, 'i').test(v.lang || ''); });
     var chosen = voiceFor(lang);
     var opts = '<option value="">\u81ea\u52a8 / Auto</option>';
-    pool.forEach(function (v) {
-      opts += '<option value="' + encodeURIComponent(voiceKey(v)) + '"' +
-        (chosen && voiceKey(v) === voiceKey(chosen) ? ' selected' : '') + '>' + v.name + '</option>';
-    });
+    if (!pool.length) {
+      opts += '<option value="" disabled>\u8bed\u97f3\u52a0\u8f7d\u4e2d\u2026</option>';
+    } else {
+      pool.forEach(function (v) {
+        opts += '<option value="' + encodeURIComponent(voiceKey(v)) + '"' +
+          (chosen && voiceKey(v) === voiceKey(chosen) ? ' selected' : '') + '>' + v.name + '</option>';
+      });
+    }
     sel.innerHTML = opts;
   }
 
   loadVoices();
   fillVoiceSel(zhSel, 'zh');
   fillVoiceSel(enSel, 'en');
+
+  /* Chrome 首次访问时 getVoices() 常返回空且 voiceschanged 事件不可靠（懒加载不触发）；
+     短轮询兜底：每 400ms 复查一次，最多 8 秒，一旦拿到音色立即填充并停止轮询。
+     这样控制条首帧就有"语音加载中…"占位，2 秒内（通常远快于事件驱动）音色列表就绪。 */
+  var voicePoll = 0;
+  var pollTimer = setInterval(function () {
+    voicePoll++;
+    var vs = allVoices();
+    if (vs.length || voicePoll >= 20) {
+      clearInterval(pollTimer);
+      loadVoices();
+      fillVoiceSel(zhSel, 'zh');
+      fillVoiceSel(enSel, 'en');
+    }
+  }, 400);
 
   zhSel.addEventListener('change', function () {
     var v = decodeURIComponent(zhSel.value);
@@ -436,6 +455,7 @@
     };
   }
 
+  /* 主按钮行：顺序读 + 进度条（首帧即渲染，不依赖 voices 是否就绪） */
   var mainRow = document.createElement('div');
   mainRow.className = 'tts-btn-group tts-main-row';
   mainRow.innerHTML =
@@ -450,6 +470,7 @@
   sess.nowEl = mainRow.querySelector('.tts-now');
   sess.progEl = mainRow.querySelector('.tts-prog i');
 
+  /* 副按钮行：读中文 / Read English（段收集在页面加载时同步完成，不依赖 voices，首帧即可显示） */
   var subRow = document.createElement('div');
   subRow.className = 'tts-btn-group tts-sub-row';
   if (zhList.length) {
