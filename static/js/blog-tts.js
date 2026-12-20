@@ -120,12 +120,14 @@
     en: { play: 'Read English', pause: 'Pause', resume: 'Resume', restart: 'Re-read', stop: 'Stop', done: 'Finished' }
   };
 
+  /* Chrome 里 Microsoft KangKang / Yaoyao / Huihui 等 SAPI5 音色经常被列出但合成静默失败
+     （onend 立即触发、不出声）；Edge 的 Online (Natural) 神经音色则可用。优先神经音色。 */
   function pickVoice(lang) {
     var vs = window.speechSynthesis.getVoices() || [];
     if (!vs.length) return null;
     var pref = (lang === 'en')
-      ? ['US English', 'en-US', 'Aria', 'Jenny', 'Samantha', 'Google US English', 'British English', 'en-GB']
-      : ['Xiaoxiao', 'Yaoyao', 'Huihui', 'Xiaoyi', 'Tingting', 'Ting-Ting', 'Chinese', 'Mandarin', 'zh-CN'];
+      ? ['Online (Natural)', 'Aria', 'Jenny', 'Samantha', 'US English', 'en-US', 'British English', 'en-GB', 'Google US English']
+      : ['Online (Natural)', 'Xiaoxiao', 'Yaoyao', 'Xiaoyi', 'Huihui', 'Tingting', 'Ting-Ting', 'Chinese', 'Mandarin', 'zh-CN'];
     var cand = vs.filter(function (v) { return new RegExp('^' + lang, 'i').test(v.lang || ''); });
     var pool = cand.length ? cand : vs;
     if (!pool.length) return null;
@@ -135,6 +137,8 @@
         if (name.indexOf(pref[i]) >= 0) return pool[j];
       }
     }
+    /* 兜底：若池里只有 SAPI5 旧音色（Chrome 常静默失败），仍返回第一个，
+       让"卡死检测"（stuckTimer）兜底推进，不会让朗读彻底卡住。 */
     return pool[0];
   }
 
@@ -455,6 +459,19 @@
   populateVoices();
   if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
     window.speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  /* Chrome 只能列本地 SAPI5 旧音色（常合成失败/机械）；Edge 才能用在线神经音色。
+     当前列表里没有 "Online (Natural)" 音色时，在音色下拉下方加一行提示。 */
+  var hasNeural = (window.speechSynthesis.getVoices() || []).some(function (v) {
+    return /Online \(Natural\)/i.test(v.name || '');
+  });
+  if (!hasNeural) {
+    var hint = document.createElement('div');
+    hint.className = 'tts-voice-hint';
+    hint.textContent = '音色较少？用 Edge 打开本页可选在线神经音色（更自然）';
+    hint.style.cssText = 'font-size:12px;color:#8a6d3b;margin-top:4px;line-height:1.4;';
+    bar.appendChild(hint);
   }
 
   if (content.parentNode) content.parentNode.insertBefore(bar, content);
