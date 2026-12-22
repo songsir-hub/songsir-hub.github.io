@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页面结构示例：一篇带侧栏的文章</title>
+<meta name="author" content="墨页工作室">
+<meta name="description" content="演示语义化 HTML 的页面骨架。">
+<style>
+  :root { color-scheme: light; }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.7;
+    color: #23262d;
+    background: #fff;
+  }
+  header.site { padding: 22px 28px; border-bottom: 1px solid #e6e9ef; }
+  header.site h1 { margin: 0; font-size: 22px; letter-spacing: .5px; }
+  header.site p { margin: 6px 0 0; color: #6b7280; font-size: 13px; }
+  nav.crumbs { padding: 10px 28px; font-size: 13px; color: #6b7280; border-bottom: 1px solid #f0f2f6; }
+  nav.crumbs a { color: #2f47b8; text-decoration: none; }
+  main { display: block; padding: 26px 28px 40px; max-width: 760px; }
+  article h2 { font-size: 19px; margin: 0 0 12px; }
+  article p { margin: 0 0 14px; }
+  aside { margin: 22px 0; padding: 14px 18px; background: #f5f7fc; border-left: 4px solid #3f5bd9; font-size: 14px; }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  footer { padding: 18px 28px; border-top: 1px solid #e6e9ef; color: #8b93a1; font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #e0e4ec; padding: 8px 10px; text-align: left; }
+  th { background: #f5f7fc; }
+  mark { background: #fdf0c8; }
+</style>
+</head>
+<body>
+<header class="site">
+  <h1>版面的呼吸</h1>
+  <p>一个用于演示语义化结构的示例页面</p>
+</header>
+
+<nav class="crumbs" aria-label="面包屑">
+  <a href="index.html">首页</a> ／ <a href="notes.html">排版笔记</a> ／ 正文
+</nav>
+
+<main>
+  <article>
+    <h2>行距为什么比字号更重要</h2>
+    <p>读者记住的往往不是某一个字的大小，而是<strong>整段文字的密度</strong>。把行高从 1.4 调到 1.75，同一段话的气质会完全不同。</p>
+    <p>这也是网页排版最容易被忽略的一步：<em>先定行距，再定字号</em>。</p>
+
+    <aside>
+      <p>小提示：在正文里保持 65 至 75 个字符的行宽，长文的阅读速度最稳定。</p>
+    </aside>
+
+    <h2>三条可以立刻用上的规则</h2>
+    <ul>
+      <li>正文行高使用 <mark>1.7 倍</mark> 左右；</li>
+      <li>段落之间留出半个行高的间距，而不是靠首行缩进；</li>
+      <li>标题与正文的间距，应该大于正文段落之间的间距。</li>
+    </ul>
+
+    <table>
+      <thead>
+        <tr><th scope="col">元素</th><th scope="col">建议值</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>正文行高</td><td>1.7 – 1.8</td></tr>
+        <tr><td>正文左右边距</td><td>5% – 8%</td></tr>
+      </tbody>
+    </table>
+
+    <p>更多内容见 <a href="https://example.com/typesetting">排版笔记</a>。</p>
+  </article>
+</main>
+
+<footer>
+  <p>墨页工作室 · 示例文档</p>
+</footer>
+</body>
+</html>
