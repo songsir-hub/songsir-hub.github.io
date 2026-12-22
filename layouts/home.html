@@ -5,6 +5,17 @@
     {{ .Content }}
   </article>
 
+  {{/* 最新文章置顶（Song 12-22）：全站按日期倒序取最新 1 篇，单独大图卡片置于首屏。
+       与下方「经济动态」标签筛选区并列——本站在首页新文按栏目分区，不全局置顶；
+       此条补上「新文必在首页首屏」的惯例，且以后每篇新文自动上位，无需手改。 */}}
+  {{- $latest := first 1 (sort site.RegularPages "Date" "desc") -}}
+  {{ with index $latest 0 }}
+  <section class="w-100 mw8 showcase-hero">
+    <h1 class="f3 showcase-heading">最新文章</h1>
+    <div class="w-100 mb4 relative">{{ .Render "summary-with-image" }}</div>
+  </section>
+  {{ end }}
+
   {{/* 经济动态：每日简报 3 篇（大图）+ 宏观周报 1 篇（紧凑），均按标签精确筛选、日期倒序 */}}
   {{- $daily := sort (where site.RegularPages "Params.tags" "intersect" (slice "每日简报")) "Date" "desc" -}}
   {{- $weekly := sort (where site.RegularPages "Params.tags" "intersect" (slice "宏观周报")) "Date" "desc" -}}
