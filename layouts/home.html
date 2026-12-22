@@ -6,8 +6,8 @@
   </article>
 
   {{/* 最新文章置顶（Song 12-22）：全站按日期倒序取最新 1 篇，单独大图卡片置于首屏。
-       与下方「经济动态」标签筛选区并列——本站在首页新文按栏目分区，不全局置顶；
-       此条补上「新文必在首页首屏」的惯例，且以后每篇新文自动上位，无需手改。 */}}
+       本站在首页按栏目分区展示，此条补上「新文必在首页首屏」的惯例，
+       以后每篇新文自动上位，无需手改。 */}}
   {{- $latest := first 1 (sort site.RegularPages "Date" "desc") -}}
   {{ with index $latest 0 }}
   <section class="w-100 mw8 showcase-hero">
@@ -16,38 +16,11 @@
   </section>
   {{ end }}
 
-  {{/* 经济动态：每日简报 3 篇（大图）+ 宏观周报 1 篇（紧凑），均按标签精确筛选、日期倒序 */}}
-  {{- $daily := sort (where site.RegularPages "Params.tags" "intersect" (slice "每日简报")) "Date" "desc" -}}
-  {{- $weekly := sort (where site.RegularPages "Params.tags" "intersect" (slice "宏观周报")) "Date" "desc" -}}
-
-  <div class="pa3 pa4-ns w-100 w-70-ns center">
-
-    {{ if or $daily $weekly }}
-    <section class="w-100 mw8 showcase-hero">
-      <h1 class="f3 showcase-heading">经济动态</h1>
-
-      {{ range first 3 $daily }}
-        <div class="w-100 mb4 relative">{{ .Render "summary-with-image" }}</div>
-      {{ end }}
-
-      {{- $wk := first 1 $weekly -}}
-      {{ with index $wk 0 }}
-        <div class="showcase-weekly">
-          <span class="showcase-badge">宏观周报</span>
-          <a class="link black dim" href="{{ .RelPermalink }}">{{ .Title }}</a>
-          <time class="showcase-date">{{ .Date.Format "2006-01-02" }}</time>
-        </div>
-      {{ end }}
-
-      <p class="showcase-more"><a class="link" href="/categories/经济发展/">查看全部经济动态 →</a></p>
-    </section>
-    {{ end }}
-
     {{/* 其余栏目紧凑橱窗：每个栏目 3 篇，按菜单业务顺序。
          显示名硬编码（与菜单一致），URL 用 taxonomy 真实 slug（it应用→小写）。
          注意：site.Taxonomies.categories 的 key 是大写转小写的 slug，故 IT应用 的 key 是 it应用。 */}}
-    {{- $order := slice "科技前沿" "it应用" "科技述评" "科创万象" "东夷莱夷" "古文品鉴" "沽河文化" "名篇品鉴" "文化博览" "诗词歌赋" "学习教育" "健康管理" "生活智慧" "认知觉醒" -}}
-    {{- $names := dict "科技前沿" "科技前沿" "it应用" "AI(SI)与IT" "科技述评" "科技述评" "科创万象" "科创万象" "东夷莱夷" "东夷莱夷" "古文品鉴" "古文品鉴" "沽河文化" "沽河文化" "名篇品鉴" "名篇品鉴" "文化博览" "文化博览" "诗词歌赋" "诗词歌赋" "学习教育" "学习教育" "健康管理" "健康管理" "生活智慧" "生活智慧" "认知觉醒" "认知觉醒" -}}
+    {{- $order := slice "经济发展" "科技前沿" "it应用" "科技述评" "科创万象" "东夷莱夷" "古文品鉴" "沽河文化" "名篇品鉴" "文化博览" "诗词歌赋" "学习教育" "健康管理" "生活智慧" "认知觉醒" -}}
+    {{- $names := dict "经济发展" "经济动态" "科技前沿" "科技前沿" "it应用" "AI(SI)与IT" "科技述评" "科技述评" "科创万象" "科创万象" "东夷莱夷" "东夷莱夷" "古文品鉴" "古文品鉴" "沽河文化" "沽河文化" "名篇品鉴" "名篇品鉴" "文化博览" "文化博览" "诗词歌赋" "诗词歌赋" "学习教育" "学习教育" "健康管理" "健康管理" "生活智慧" "生活智慧" "认知觉醒" "认知觉醒" -}}
     <section class="showcase-grid">
       {{ range $slug := $order }}
         {{- $tax := index site.Taxonomies.categories $slug -}}
@@ -71,5 +44,4 @@
       {{ end }}
     </section>
 
-  </div>
 {{ end }}
