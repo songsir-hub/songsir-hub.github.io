@@ -663,3 +663,24 @@ header.cover.bg-top { background-position: center center !important; }
   border-bottom: 1px dotted #e6e1d6;
   line-height: 1.45;
 }
+
+/* 心经中英对照段落（Song 12-22）：汉文沉稳、英译略小偏灰，成对易读。 */
+.post-content .sutra-zh {
+  margin: .55rem 0 .15rem;
+  font-size: 1.02rem;
+  line-height: 1.9;
+  letter-spacing: .03em;
+  color: #1a1208;
+}
+.post-content .sutra-en {
+  margin: 0 0 1.35rem;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(184,149,106,.45);
+  font-size: .92rem;
+  line-height: 1.7;
+  color: #5a4633;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+@media screen and (max-width: 640px) {
+  .post-content .sutra-en { padding-left: .7rem; font-size: .9rem; }
+}
