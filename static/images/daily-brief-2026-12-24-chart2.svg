@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="300" viewBox="0 0 660 300" font-family="-apple-system,Segoe UI,Roboto,Microsoft YaHei,sans-serif">
+<rect width="660" height="300" fill="#ffffff"/>
+<text x="14" y="18" fill="#1f2d3d" font-size="12" font-weight="700">12 月 23 日 A 股主要指数收盘涨跌：上证 -0.68%、创业板指 -2.52%、科创 50 -2.67%、北证 50 -2.84%（%）</text>
+<line x1="470.0" y1="102.5" x2="470.0" y2="206.5" stroke="#b8c4ce" stroke-width="1.2"/>
+<text x="470.0" y="219.5" fill="#33414f" font-size="10.5" text-anchor="middle">0</text>
+<rect x="449.6" y="112.5" width="20.4" height="11.5" fill="#237804" rx="1.5"/>
+<text x="443.6" y="122.3" fill="#237804" font-size="11.5" font-weight="700" text-anchor="end">-0.68%</text>
+<text x="168.0" y="122.3" fill="#33414f" font-size="11.5" text-anchor="end">上证指数</text>
+<rect x="418.1" y="132.2" width="51.9" height="11.5" fill="#237804" rx="1.5"/>
+<text x="412.1" y="141.9" fill="#237804" font-size="11.5" font-weight="700" text-anchor="end">-1.73%</text>
+<text x="168.0" y="141.9" fill="#33414f" font-size="11.5" text-anchor="end">深证成指</text>
+<rect x="394.4" y="151.8" width="75.6" height="11.5" fill="#237804" rx="1.5"/>
+<text x="388.4" y="161.5" fill="#237804" font-size="11.5" font-weight="700" text-anchor="end">-2.52%</text>
+<text x="168.0" y="161.5" fill="#33414f" font-size="11.5" text-anchor="end">创业板指</text>
+<rect x="389.9" y="171.4" width="80.1" height="11.5" fill="#237804" rx="1.5"/>
+<text x="383.9" y="181.1" fill="#237804" font-size="11.5" font-weight="700" text-anchor="end">-2.67%</text>
+<text x="168.0" y="181.1" fill="#33414f" font-size="11.5" text-anchor="end">科创50</text>
+<rect x="384.8" y="191.0" width="85.2" height="11.5" fill="#237804" rx="1.5"/>
+<text x="378.8" y="200.7" fill="#237804" font-size="11.5" font-weight="700" text-anchor="end">-2.84%</text>
+<text x="168.0" y="200.7" fill="#33414f" font-size="11.5" text-anchor="end">北证50</text>
+</svg>
