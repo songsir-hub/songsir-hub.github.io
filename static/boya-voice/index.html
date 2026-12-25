@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="博雅语音包：晓晓、云希、Aria、Guy 四个微软自然语音，离线装进 Windows 10 / 11，供博雅阅读与任何支持 SAPI5 的朗读程序调用。" />
+  <title>博雅语音包｜博雅小筑</title>
+  <style>
+    :root {
+      --paper: #f7f4ec;
+      --ink: #2f3437;
+      --ink-soft: #5f6769;
+      --line: #dcd5c5;
+      --accent: #8c4a35;
+      --accent-soft: #b98a6d;
+      --panel: #fffdf7;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.9;
+      letter-spacing: .01em;
+    }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+    a:hover { color: #6d3524; border-bottom-color: #6d3524; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 0 1.4rem; }
+    header.top { padding: 2.6rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+    .crumb { font-size: .85rem; color: var(--ink-soft); margin: 0 0 .6rem; }
+    .crumb a { border-bottom: none; color: var(--ink-soft); }
+    h1 { font-size: 2rem; margin: 0 0 .3rem; letter-spacing: .06em; font-weight: 600; }
+    .sub { color: var(--ink-soft); margin: 0; }
+    h2 { font-size: 1.22rem; margin: 2.2rem 0 .6rem; letter-spacing: .04em; }
+    h2 .en { font-size: .8rem; color: var(--ink-soft); font-weight: 400; margin-left: .6rem; letter-spacing: .02em; }
+    p { margin: .5rem 0; }
+    .note { color: var(--ink-soft); font-size: .92rem; }
+    .dl {
+      margin: 1.6rem 0 1rem;
+      padding: 1.4rem 1.5rem;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .btn {
+      display: inline-block;
+      padding: .7rem 1.6rem;
+      background: var(--accent);
+      color: #fff !important;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.05rem;
+      letter-spacing: .04em;
+    }
+    .btn:hover { background: #6d3524; }
+    .dl .meta { margin-top: .7rem; color: var(--ink-soft); font-size: .9rem; }
+    table { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .95rem; }
+    th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--ink-soft); font-size: .85rem; letter-spacing: .04em; }
+    ol, ul { margin: .5rem 0; padding-left: 1.5rem; }
+    li { margin: .35rem 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: .88em;
+      background: rgba(140, 74, 53, .07);
+      padding: .1em .35em;
+      border-radius: 4px;
+      word-break: break-all;
+    }
+    footer { margin-top: 3rem; padding: 1.4rem 0 2.2rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: .88rem; }
+    footer a { margin-left: 1rem; border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <p class="crumb"><a href="/">博雅小筑</a> / <a href="/boya/">博雅作品</a> / 博雅语音包</p>
+      <h1>博雅语音包</h1>
+      <p class="sub">晓晓、云希、Aria、Guy 四个微软自然语音，离线装进 Windows 10 / 11，供博雅阅读与任何支持 SAPI5 的朗读程序调用。</p>
+    </header>
+
+    <div class="dl">
+      <a class="btn" href="https://github.com/songsir-hub/sapi-natural-voice-pack/releases/latest/download/BoyaVoice4-Online-1.0.0.exe">下载博雅语音包（在线安装版）</a>
+      <p class="meta">约 16 MB · 64 位 Windows 10 / 11 · 安装时需要联网下载约 145 MB 语音数据，装好后离线使用。</p>
+    </div>
+
+    <h2>四个音色<span class="en">Four voices</span></h2>
+    <table>
+      <thead><tr><th>语种</th><th>性别</th><th>音色</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>中文</td><td>女</td><td>晓晓 Xiaoxiao</td><td>微软中文旗舰自然语音，长句语调最稳</td></tr>
+        <tr><td>中文</td><td>男</td><td>云希 Yunxi</td><td>能离线拿到的中文男声自然语音</td></tr>
+        <tr><td>英文</td><td>女</td><td>Aria（美音）</td><td>新一代美音女声，语气松弛</td></tr>
+        <tr><td>英文</td><td>男</td><td>Guy（美音）</td><td>新一代美音男声，讲述感接近真人</td></tr>
+      </tbody>
+    </table>
+    <p class="note">没有选 HD 音色：所用的 SAPI5 适配器注明 HD 仍未完全支持。</p>
+
+    <h2>怎么装<span class="en">Install</span></h2>
+    <ol>
+      <li>双击下载的安装包。若出现蓝色 SmartScreen 提示（未签名），点「更多信息 → 仍要运行」。</li>
+      <li>一路「下一步」，UAC 点是。安装位置默认 <code>C:\Program Files\BoyaVoice</code>，可改到其他盘，但路径只能用英文、数字、空格。</li>
+      <li>安装程序自动下载四个语音包并逐个校验（约 145 MB，网速慢时要等十几分钟），失败可点「重试」。</li>
+      <li>装完勾「打开语音测试程序试听」，或到 控制面板 → 语音 → 文本到语音 看「语音选择」下拉。</li>
+      <li>博雅阅读：设置里勾选「SAPI5 直调」，中文、英文各选一个带 ★ 的音色。若程序已经开着，先关掉再打开。</li>
+    </ol>
+
+    <h2>说明与边界<span class="en">Notes</span></h2>
+    <ul>
+      <li>只支持 64 位 Windows 10 / 11（x64）。</li>
+      <li>安装时需要联网一次；装好后完全离线，不联网、不需要微软账户。</li>
+      <li>卸载：设置 → 应用 → 已安装的应用 → 「博雅四音色语音包」→ 卸载；或开始菜单「博雅语音包」里的卸载快捷方式。</li>
+      <li>语音包版权归微软。本安装包<strong>不含</strong>语音包，安装时由镜像站直供，仅供个人使用，不要再分发。</li>
+      <li>让 SAPI5 用上自然语音的适配器是 <a href="https://github.com/gexgd0419/NaturalVoiceSAPIAdapter" target="_blank" rel="noopener noreferrer">NaturalVoiceSAPIAdapter</a> 0.2.11（MIT，gexgd0419）。它从系统文件取密钥，属 hack，Windows 大版本更新后可能失效。</li>
+    </ul>
+
+    <h2>版本与校验<span class="en">Verify</span></h2>
+    <p>文件名 <code>BoyaVoice4-Online-1.0.0.exe</code>，大小 16,665,434 字节，SHA256：</p>
+    <p><code>18ac9b9e5b746f035651fc190a8ce04d52509a8ef16fcbdb247d209ec6fce040</code></p>
+    <p>源码、构建脚本与问题反馈：<a href="https://github.com/songsir-hub/sapi-natural-voice-pack" target="_blank" rel="noopener noreferrer">songsir-hub/sapi-natural-voice-pack</a>　·　<a href="https://github.com/songsir-hub/sapi-natural-voice-pack/issues" target="_blank" rel="noopener noreferrer">Issues</a></p>
+    <p class="note">离线版（把四个语音包打进 exe，安装时不联网）不公开提供；需要时按仓库 README 自行构建，或私下联系。</p>
+
+    <footer>
+      © 2026 博雅小筑 · 松朗
+      <a href="/">回主页</a>
+      <a href="/boya/">博雅作品</a>
+      <a href="/posts/">读文章</a>
+    </footer>
+  </div>
+</body>
+</html>
