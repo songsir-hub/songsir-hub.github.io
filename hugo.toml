@@ -180,7 +180,7 @@ enableRobotsTXT = true
   weight = 34
 
 # 博雅作品：伞形产品入口（原「标签」聚合页替换）
-# - 子项落到 /boya/ 内锚点与 /nce/ 在线点读
+# - 子项落到 /boya/ 内锚点与门户 /dian/ 在线点读
 [[menus.main]]
   name = '博雅作品'
   weight = 40
@@ -192,34 +192,40 @@ enableRobotsTXT = true
   weight = 41
 
 [[menus.main]]
-  name = '博雅阅读 · 桌面版'
+  name = '博雅阅读'
   parent = '博雅作品'
   url = '/boya/#desktop'
   weight = 42
 
 [[menus.main]]
-  name = '博雅阅读器 · 安卓'
+  name = '博雅编修'
   parent = '博雅作品'
-  url = '/boya/#reader'
+  url = '/boya/#editor'
   weight = 43
 
 [[menus.main]]
-  name = '博雅有声书库'
+  name = '博雅点读'
   parent = '博雅作品'
   url = '/boya/#library'
   weight = 44
 
 [[menus.main]]
-  name = '在线点读'
+  name = '在线点读 ↗'
   parent = '博雅作品'
-  url = '/nce/'
+  url = 'https://boya-soft.traesite.cn/dian/'
   weight = 45
 
 [[menus.main]]
-  name = '墨页编辑器'
+  name = '在线编修 ↗'
   parent = '博雅作品'
-  url = '/epub-editor/'
+  url = 'https://boya-soft.traesite.cn/editor/'
   weight = 46
+
+[[menus.main]]
+  name = '博雅软件门户 ↗'
+  parent = '博雅作品'
+  url = 'https://boya-soft.traesite.cn'
+  weight = 47
 
 # 顶级直链（无 parent，site-navigation.html 的 else 分支渲染为 nav-link）
 
