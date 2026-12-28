@@ -41,15 +41,31 @@ jobs:
           fi
 
           # 3. 检查公众号/外部抄袭（发现非官方域名才真报警）
+          #    注意：GitHub runner 上 curl 百度经常拿到"安全验证/拥挤"反爬页或百度自家
+          #    CDN 资源页（bcebos/bdstatic 等），那些不是真搜索结果。因此：
+          #    a) 命中反爬特征 → 直接跳过该条（不当作有结果）；
+          #    b) 提取外链域名时排除百度系自有/CDN 域与本站，剩下的才可能是抄袭源。
+          ANTI_CRAWL='百度安全验证|安全验证|网络拥挤|网络繁忙|验证|verify'
+          BAIDU_HOSTS='baidu\.com|baidu\.net|bcebos\.com|bdstatic\.com|bdimg\.com|bce\.com|baidupcs\.com|baiduimg\.com|baidubrowser\.com'
           POSTS=$(curl -s "https://$HOST/sitemap.xml" | grep -oP '(?<=<loc>).*?(?=</loc>)' | grep '/posts/' | head -5)
           for URL in $POSTS; do
             SLUG=$(echo "$URL" | sed 's|.*/posts/||; s|/||')
-            BSEARCH=$(curl -s "https://www.baidu.com/s?wd=${SLUG}%20博雅小筑" --max-time 15 2>/dev/null || echo "")
-            if [ -n "$BSEARCH" ] && ! echo "$BSEARCH" | grep -q "没有找到"; then
-              FOUND_DOMAINS=$(echo "$BSEARCH" | grep -oP 'https?://[a-zA-Z0-9.-]+\.[a-z]{2,}' | grep -v "$HOST" | sort -u | head -5)
-              if [ -n "$FOUND_DOMAINS" ]; then
-                ISSUES+=("文章 '$SLUG' 在百度搜索中发现了非官方域名: $(echo $FOUND_DOMAINS | tr '\n' ' ')")
-              fi
+            BSEARCH=$(curl -s -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" "https://www.baidu.com/s?wd=${SLUG}%20博雅小筑" --max-time 15 2>/dev/null || echo "")
+            [ -z "$BSEARCH" ] && continue
+            # 反爬/验证页：不是真结果，跳过（避免把验证页里的百度 CDN 域名误报为抄袭）
+            echo "$BSEARCH" | grep -qE "$ANTI_CRAWL" && continue
+            # "没有找到"：本条无搜索结果，跳过
+            echo "$BSEARCH" | grep -q "没有找到" && continue
+            # 提取外链域名（去协议头、去端口），排除本站与百度系自有/CDN 域
+            FOUND_DOMAINS=$(echo "$BSEARCH" \
+              | grep -oP 'https?://[a-zA-Z0-9.-]+\.[a-z]{2,}' \
+              | sed -E 's#^https?://##' \
+              | sed -E 's#:.*$##' \
+              | grep -vF "$HOST" \
+              | grep -vE "$BAIDU_HOSTS" \
+              | sort -u | head -5)
+            if [ -n "$FOUND_DOMAINS" ]; then
+              ISSUES+=("文章 '$SLUG' 在百度搜索中发现了非官方域名: $(echo $FOUND_DOMAINS | tr '\n' ' ')")
             fi
           done
 
