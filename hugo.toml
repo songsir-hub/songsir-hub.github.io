@@ -212,19 +212,19 @@ enableRobotsTXT = true
 [[menus.main]]
   name = '在线点读 ↗'
   parent = '博雅作品'
-  url = 'https://boya-soft.traesite.cn/dian/'
+  url = 'https://boyasoft.traesite.cn/dian/'
   weight = 45
 
 [[menus.main]]
   name = '在线编修 ↗'
   parent = '博雅作品'
-  url = 'https://boya-soft.traesite.cn/editor/'
+  url = 'https://boyasoft.traesite.cn/editor/'
   weight = 46
 
 [[menus.main]]
   name = '博雅软件门户 ↗'
   parent = '博雅作品'
-  url = 'https://boya-soft.traesite.cn'
+  url = 'https://boyasoft.traesite.cn'
   weight = 47
 
 # 顶级直链（无 parent，site-navigation.html 的 else 分支渲染为 nav-link）
