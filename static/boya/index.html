@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="博雅阅读、博雅编修、博雅点读：名字的来处、三件工具的分工、桌面版完整使用说明、作品索引与参与方式。" />
+  <meta name="description" content="博雅阅读、博雅编修、博雅点读：名字的来处、为什么做、三件工具的分工、桌面版完整使用说明、作品索引与参与方式。中英对照 / Bilingual Chinese–English." />
   <title>博雅 · 读以博，听以雅，写以成｜博雅小筑</title>
   <!-- 站点导航条与其余页面完全一致：引入线上站点样式三件套（Ananke+Tachyons / 字体 / 古典水墨主题），
        保证「博雅作品」四栏下拉、品牌 SongSir'BLOG、社交图标与全站同一套视觉 -->
@@ -12,7 +12,8 @@
   <link rel="stylesheet" href="/css/custom.css" />
   <style>
     /* 本页正文版式：套用站内古典水墨基调（金棕 #b8956a / #8b6914、宣纸 #f5efe3、宋体），
-       与古文类文章页保持一致；仅本页专用，不影响站内模板 */
+       与古文类文章页保持一致；仅本页专用，不影响站内模板。
+       2026-12-29：改为逐段中英对照页，英文块以浅金左线区分，不占用中文正文的阅读位置。 */
     :root {
       --paper: #f5efe3;
       --ink: #1a1208;
@@ -22,6 +23,7 @@
       --accent-soft: #c8a84b;
       --panel: #faf4e6;
       --serif: 'Noto Serif SC', 'Source Han Serif CN', 'Songti SC', 'STSong', 'SimSun', serif;
+      --latin: Georgia, 'Times New Roman', serif;
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -70,23 +72,43 @@
       line-height: 1.35;
       color: var(--ink);
     }
-    /* ── 博雅作品页标题：浮于主图中部偏上、略偏左，避开玉璧主体 ── */
+    /* ── 博雅作品页标题：浮于主图中部偏上，避开玉璧主体 ── */
     .hero-title-block{
       position: relative; z-index: 1;
-      max-width: 680px;
-      /* 完全居中：不用 transform，避免百分比基准随容器宽度变化导致观感漂移 */
-      margin: 9.4rem auto 0;
+      max-width: 700px;
+      margin: 6.2rem auto 0;
       text-align: center;
     }
     .hero-title-block h1{
       color:#fff; text-align:center; margin:0;
+      font-size: clamp(1.5rem, 3.4vw, 2.1rem);
       text-shadow: 0 1px 3px rgba(0,0,0,.55);
     }
-    .hero-title-block .hero-sub{
-      margin:.4rem 0 0;
-      color: rgba(255,255,255,.94); text-align:center;
+    .hero-en-title {
+      margin: .15rem 0 .6rem; color: rgba(255,255,255,.82);
+      font-family: var(--latin); font-size: .88rem; letter-spacing: .08em;
       text-shadow: 0 1px 2px rgba(0,0,0,.45);
-      font-size: 1.25rem;
+    }
+    .hero-statement {
+      margin: 0; color:#fff; font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+      font-weight: 700; letter-spacing: .08em;
+      text-shadow: 0 1px 3px rgba(0,0,0,.55);
+    }
+    .hero-en-statement {
+      margin: .2rem 0 .55rem; color: rgba(255,255,255,.92);
+      font-family: var(--latin); font-style: italic; font-size: .95rem;
+      text-shadow: 0 1px 2px rgba(0,0,0,.45);
+    }
+    .hero-title-block .hero-sub{
+      margin:0;
+      color: rgba(255,255,255,.96); text-align:center;
+      text-shadow: 0 1px 2px rgba(0,0,0,.45);
+      font-size: 1.05rem;
+    }
+    .hero-sub-en {
+      margin: .2rem 0 0; color: rgba(255,255,255,.82);
+      font-family: var(--latin); font-size: .86rem; font-style: italic;
+      text-shadow: 0 1px 2px rgba(0,0,0,.45);
     }
     @media (max-width: 760px){
       .hero-title-block{ margin: 3rem auto 0; max-width: none; transform:none; }
@@ -104,9 +126,39 @@
       letter-spacing: .08em;
       color: var(--ink);
     }
-    h2 .en { margin-left: .6rem; font-family: var(--serif); font-size: .78rem; font-weight: 400; color: var(--ink-soft); letter-spacing: .1em; }
+    h2 .en { margin-left: .6rem; font-family: var(--latin); font-size: .82rem; font-weight: 400; color: var(--ink-soft); letter-spacing: .03em; font-style: italic; }
     p { margin: 0 0 1rem; text-align: justify; }
     .lede { font-size: 1.06rem; }
+    /* ── 英文对照块 ── */
+    .bilingual-flag {
+      margin: 0 0 1.6rem; text-align: center;
+      font-size: .82rem; letter-spacing: .05em; color: var(--ink-soft);
+    }
+    .bilingual-flag span {
+      display: inline-block; padding: .22rem .85rem;
+      border: 1px solid var(--line); border-radius: 2px;
+      background: rgba(200,168,75,.08);
+    }
+    .bilingual-flag em { font-family: var(--latin); font-style: italic; }
+    .en-block {
+      margin: -.5rem 0 1.05rem;
+      padding: .48rem .9rem;
+      border-left: 2px solid rgba(200,168,75,.6);
+      background: rgba(200,168,75,.055);
+      font-family: var(--latin);
+      font-size: .9rem;
+      line-height: 1.68;
+      color: #4a3a28;
+      text-align: left;
+      letter-spacing: 0;
+    }
+    .en-sub { display: block; font-family: var(--latin); font-size: .78rem; font-weight: 400; font-style: italic; color: var(--ink-soft); letter-spacing: .02em; margin-top: .12rem; }
+    .card .en-block { margin: .28rem 0 .65rem; font-size: .84rem; padding: .38rem .72rem; }
+    .note .en-block, .empty .en-block { margin-top: .55rem; background: rgba(255,253,247,.6); }
+    .rules li .en-block { margin: .2rem 0 0; font-size: .86rem; }
+    .shot figcaption .en-cap { display: block; font-family: var(--latin); font-size: .78rem; font-style: italic; margin-top: .22rem; color: #6d5941; }
+    table.fmt .en-cell { display: block; font-family: var(--latin); font-size: .83rem; color: #6d5941; margin-top: .15rem; }
+    .source-note .en-foot { display: block; font-family: var(--latin); font-size: .78rem; font-style: italic; margin-top: .45rem; color: #8b6d3a; }
     .chapter-divider { display: flex; align-items: center; gap: 16px; margin: 2rem 0 3rem; }
     .chapter-divider::before, .chapter-divider::after {
       content: ''; flex: 1; height: 1px;
@@ -131,6 +183,7 @@
     .card p { margin: 0; font-size: .95rem; color: var(--ink-soft); text-align: left; }
     .card p + p { margin-top: .6rem; }
     .card .card-link { margin: .8rem 0 0; font-size: .9rem; }
+    .card .card-link span { display: block; font-family: var(--latin); font-size: .78rem; font-style: italic; color: #8b6d3a; margin-top: .2rem; }
 
     /* ── 说明书正文：三级标题、截图、格式表 ── */
     h3 {
@@ -201,6 +254,11 @@
     .empty { margin: 0; padding: 1.1rem 1.2rem; border: 1px dashed var(--line); background: rgba(255,253,247,.5); color: var(--ink-soft); font-size: .94rem; }
     .rules { margin: 0; padding-left: 1.3rem; color: var(--ink-soft); font-size: .94rem; }
     .rules li { margin-bottom: .45rem; }
+    .quick-start { margin-top: 1rem; font-size: .92rem; color: var(--ink-soft); }
+    .updates { list-style: none; margin: 0; padding: 0; }
+    .updates li { padding: .7rem 0; border-bottom: 1px dashed var(--line); }
+    .up-date { display: inline-block; min-width: 7.5rem; font-family: var(--latin); font-size: .84rem; color: var(--accent); }
+    .up-text { font-size: .94rem; color: var(--ink-soft); }
     .source-note {
       margin-top: 2.2rem;
       padding-top: 1.4rem;
@@ -288,147 +346,221 @@
     </nav>
     <div class="hero-title-block">
       <h1>博雅软件作品</h1>
-      <p class="hero-sub">读以博，听以雅，写以成 · 用博雅软件，以成其博雅</p>
+      <p class="hero-en-title">Boya Software</p>
+      <p class="hero-statement">读以博，听以雅，写以成。</p>
+      <p class="hero-en-statement">Read to be broad, listen with grace, write to completion.</p>
+      <p class="hero-sub">把别人的书，读成自己的学问。</p>
+      <p class="hero-sub-en">Turn other people's books into your own learning.</p>
     </div>
     <p class="credit" style="position:absolute; right:1.5rem; bottom:.6rem; margin:0; z-index:1; color: rgba(255,255,255,.85); text-shadow: 0 1px 3px rgba(0,0,0,.6); font-size:.78rem;">页首照片：澳门大学莲花广场「博雅之璧」，松朗摄于澳大校园</p>
   </header>
 
   <main>
     <div class="classical-article">
+      <p class="bilingual-flag"><span>本页为中英对照 · <em>This page is bilingual: Chinese followed by English</em></span></p>
+
       <section id="origin">
         <h2>名字的来处<span class="en">Where the name comes from</span></h2>
         <p class="lede">「博雅」二字取自这座个人主页的名字——博雅小筑；而博雅小筑，又得名于澳门大学莲花广场上那座「博雅之璧」。</p>
+        <p class="en-block">The name Boya comes from this personal site, Boya Xiaozhu, which in turn takes its name from the "Boya Jade Disk" sculpture at Lotus Square, University of Macau.</p>
         <p>雕塑由国家教育部赠送给澳门大学，委托中央美术学院组织设计与创作，二〇一八年落成于校园。它承载澳大「仁、义、礼、知、信」的校训，也寄着「大博」「大雅」的育人期许：为学要眼界广博，为人要举止清雅。以这两个字为名，是给自己留一个尺子。</p>
+        <p class="en-block">Presented by the Ministry of Education and designed by the Central Academy of Fine Arts, the sculpture was installed on campus in 2018. It carries the university's motto — benevolence, righteousness, propriety, wisdom, and trust — and its aspiration of "great breadth" and "great grace": broad learning and dignified conduct. Taking these two characters as a name sets a measure for myself.</p>
         <p>后来做了一款阅读器、又整理出一套随卡分发的有声书网页，都沿用了这个词根。名字是旧的，东西是新的。《后汉书·杜林传》称杜林「博雅多通」，借这两个字做软件的名字：博在多读，雅在不扰。</p>
+        <p class="en-block">The same root carried over to a reader app and later to a set of audio-book pages distributed on memory cards. The name is old; the tools are new. The Book of Later Han praises Du Lin as "broadly learned and refined"; I borrow those two characters: bo, to read widely; ya, not to intrude.</p>
+        <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-text">◆</span></div>
+      </section>
+
+      <section id="why">
+        <h2>为什么做<span class="en">Why I made these</span></h2>
+        <p>想培养读书写作习惯，却不想常为器具所累：一个小小的 docx，也要唤起沉重的 Word；想在手机上直接打开本地的 html 文件，更是难上加难。工具该守本分：替人省去与书无关的周折，而不是增加麻烦。</p>
+        <p class="en-block">I wanted to build a habit of reading and writing without being burdened by my tools: opening a small .docx still meant launching a heavy Word, and opening a local .html file directly on a phone was harder still. Tools should know their place: save people the detours that have nothing to do with books, rather than add new ones.</p>
+        <p>八十多岁的老父亲视力不好，偏爱听书，却嫌市面上的听书 App 广告多、要注册、还总联网。做了一款轻到 180KB 的本地阅读器给他用，顺带自己每天的读改也用得上——用顺手了，才放到网上。你现在看到的，就是一个自己每天在用的人做出来的东西。</p>
+        <p class="en-block">My father, in his eighties, has failing eyesight and enjoys listening to books, yet dislikes the audiobook apps full of ads, sign-ups, and network requests. I made him a local reader weighing just 180 KB, and found it useful for my own daily reading and editing. Only after it felt right did I put it online. What you see here is software made by someone who uses it every day.</p>
         <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-text">◆</span></div>
       </section>
 
       <section id="products">
         <h2>三件工具<span class="en">Three things, three jobs</span></h2>
+        <p>三个工具管一圈：阅读管读进去，点读管听跟读，编修管写出来。面向独立写作者与自学者——要用的工具都在这里，除此之外不多做。</p>
+        <p class="en-block">Three tools form one cycle: the reader takes you into a book, point-reading trains your ear and voice, and the editor helps you write. Built for independent writers and self-learners — everything you need is here, and nothing extra.</p>
         <div class="products">
           <div class="card card-pc" id="desktop">
-            <h3>博雅阅读 <span class="en-name">Boya Reader</span></h3>
-            <p>零联网、零统计的本地阅读与听读工具，书不上传、不要账号、没有广告。分 Windows 桌面版（0.2.7，Microsoft Store 搜「博雅阅读」安装，约 4.8 MB，六种格式含 PDF）与安卓版（1.6.20 内测，单 APK 一百八十多 KB，五种格式不含 PDF）；段落跟随高亮，点句起读，中英对照逐段换声，重点导出 Markdown，界面内置十二种语言、全部离线。以 GPL-3.0 开源，免费、无广告。</p>
-            <p class="card-link"><a href="https://boya-soft.traesite.cn/reader.html" target="_blank" rel="noopener">双版本与下载 ↗</a>　<a href="#desktop-guide">使用说明 →</a></p>
+            <h3>博雅阅读 <span class="en-name">Boya Reader · For reading and listening</span></h3>
+            <p>零联网、零统计的本地阅读与听读工具，书不上传、不要账号、没有广告。分 Windows 桌面版（0.2.7，Microsoft Store 搜「博雅阅读」安装，约 4.8 MB，六种格式含 PDF）与安卓版（1.6.20 内测，单 APK 一百八十多 KB，五种格式不含 PDF）；段落跟随高亮，点句起读，中英对照逐段换声，划下的重点一键导出 Markdown，界面内置十二种语言、全部离线。以 GPL-3.0 开源，免费、无广告。</p>
+            <p class="en-block">A local reader and listening tool with zero network access and zero telemetry: your books are never uploaded, no account is required, and there are no ads. Windows desktop 0.2.7 (Microsoft Store, ~4.8 MB, six formats including PDF); Android 1.6.20 beta (single APK just over 180 KB, five formats without PDF); paragraph-follow highlighting, tap any sentence to read from there, automatic voice switching for bilingual texts, one-click export of highlights to Markdown, and twelve built-in offline interface languages. Open source under GPL-3.0, free and ad-free.</p>
+            <p class="card-link"><a href="https://boya-soft.traesite.cn/reader.html" target="_blank" rel="noopener">双版本与下载 ↗</a>　<a href="#desktop-guide">使用说明 →</a><span>Versions and downloads ↗ · User guide ↓</span></p>
           </div>
           <div class="card" id="editor">
-            <h3>博雅编修 <span class="en-name">Boya Editor</span></h3>
-            <p>旧称「墨页编辑器」。「编修」旧为官名，掌编纂国史、实录，借其「编纂修订」本义。从 docx、epub、txt、md 导入文字，在安静的编辑器里写、改、校对，DOCX 原格式导出改字而保留原排版，也可导出符合规范的 EPUB 或 HTML。纯前端运行，稿件不上传服务器。适合随手修改书稿中发现的小错误，不适合长篇写作或版面复杂的文稿，重要文档谨慎使用。</p>
-            <p class="card-link"><a href="https://boya-soft.traesite.cn/editor/" target="_blank" rel="noopener">打开博雅编修 ↗</a></p>
+            <h3>博雅编修 <span class="en-name">Boya Editor · For writing and making books</span></h3>
+            <p>旧称「墨页编辑器」。「编修」旧为官名，掌编纂国史、实录，借其「编纂修订」本义。从 docx、epub、txt、md 导入文字，在安静的编辑器里写、改、校对，DOCX 原格式导出改字而保留原排版，也可导出符合规范的 EPUB 3.3 或 HTML。纯前端运行，稿件不上传服务器。适合随手修改书稿中发现的小错误，不适合长篇写作或版面复杂的文稿，重要文档谨慎使用。</p>
+            <p class="en-block">Formerly called Inkwell. "Bianxiu" was an old official title for compilers of dynastic histories; the name takes its plain sense of compiling and revising. Import docx, epub, txt, or md, then write, edit, and proofread in a quiet editor. Original-format DOCX export keeps the original layout while writing back your changes; EPUB 3.3 and HTML export are also available. Runs entirely in the browser — manuscripts are never uploaded. Suited to small corrections spotted while reading; not for long-form writing or complex layouts. Use with care on important documents.</p>
+            <p class="card-link"><a href="https://boya-soft.traesite.cn/editor/" target="_blank" rel="noopener">打开博雅编修 ↗</a><span>Open Boya Editor ↗</span></p>
           </div>
           <div class="card" id="library">
-            <h3>博雅点读 <span class="en-name">Boya Point-Reading</span></h3>
-            <p>逐句点读、中英对照、跟读循环：点任意一句就放对应音频，整课、整册都能循环。当前内置《新概念英语》（1997/1985 版），后续还会加入其他点读内容。在线打开即可用，也提供离线 TF 卡包，断网照样读。内容与运行时靠一份不变的契约对接，各自演进互不牵扯。</p>
-            <p class="card-link"><a href="https://boya-soft.traesite.cn/dian/" target="_blank" rel="noopener">在线点读 ↗</a>　<a href="https://boya-soft.traesite.cn" target="_blank" rel="noopener">软件门户 ↗</a></p>
+            <h3>博雅点读 <span class="en-name">Boya Point-Reading · For listen-and-repeat</span></h3>
+            <p>逐句点读、中英对照、跟读循环：点任意一句就放对应音频，整课、整册都能循环。内置《新概念英语》（1997/1985 版）8 册 559 课，在线打开即可用，也提供离线 TF 卡包，断网照样读。内容与运行时靠一份不变的契约对接，各自演进互不牵扯。</p>
+            <p class="en-block">Tap any sentence to play its matching audio; repeat a lesson or a whole book in a loop, with bilingual text side by side. Includes New Concept English (1997 and 1985 editions), 8 books and 559 lessons. Use it online, or take the offline TF-card package. Content and runtime meet through a stable contract and evolve independently.</p>
+            <p class="card-link"><a href="https://boya-soft.traesite.cn/dian/" target="_blank" rel="noopener">在线点读 ↗</a>　<a href="https://boya-soft.traesite.cn" target="_blank" rel="noopener">软件门户 ↗</a><span>Open point-reading ↗ · Software portal ↗</span></p>
           </div>
         </div>
-        <p class="note">三件工具共用「博雅」词根：阅读管眼到、耳到与心到，点读管口到和重复，编修把心里的东西落笔成书。朱熹说读书有三到，心到最急；书是自己的，路也该是安静的。在线点读以《新概念英语》为例，教材与录音属第三方内容，仅供个人学习研究；下面的作品索引只收自制、公有领域或已明确授权的内容。完整入口、演示视频与试读样书见<a href="https://boya-soft.traesite.cn" target="_blank" rel="noopener">博雅软件门户</a>。</p>
+        <p class="note">三件工具各有分工：博雅阅读管眼到、耳到与心到，博雅点读管口到和重复，博雅编修把心里的东西落笔成书。朱熹说读书有三到，心到最急；书是自己的，路也该是安静的。在线点读以《新概念英语》为例，教材与录音属第三方内容，仅供个人学习研究；下面的作品索引只收自制、公有领域或已明确授权的内容。完整入口、演示视频与试读样书见<a href="https://boya-soft.traesite.cn" target="_blank" rel="noopener">博雅软件门户</a>。</p>
+        <p class="en-block">Each tool has its part: the reader serves the eye, the ear, and the mind; point-reading serves the mouth and repetition; the editor puts thought into written form. Zhu Xi taught that reading requires the mind, the eye, and the mouth, with the mind foremost. Books are personal, and the path should be quiet. New Concept English is used as an example for point-reading; its texts and recordings are third-party material for private study only. The works index below lists only self-made, public-domain, or explicitly licensed material. For full entry points, demo videos, and sample books, see the <a href="https://boya-soft.traesite.cn" target="_blank" rel="noopener">Boya Software Portal</a>.</p>
         <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-text">◆</span></div>
       </section>
 
       <section id="desktop-guide">
         <h2>桌面版使用说明<span class="en">Desktop guide</span></h2>
         <p class="lede">书稿躺在硬盘里，格式杂七杂八：有 EPUB，有 Word，有扫描的 PDF，还有从网页上另存的 HTML。想安静读一会儿，往往要为了「能不能打开」先折腾半天；想听，又得指望系统那个念得像机器人的语音。下面按「你想做什么」编排——找答案的人要的是步骤，不是控件清单。</p>
+        <p class="en-block">Book manuscripts pile up on a hard drive in mixed formats: EPUB, Word, scanned PDFs, HTML saved from the web. To read quietly, you first have to fight just to open the file; to listen, you are stuck with a voice that sounds like a robot. This guide is arranged by what you want to do — someone looking for an answer wants steps, not a list of controls.</p>
 
         <figure class="shot">
           <img src="/images/boya-pc-reader.jpg" alt="博雅阅读桌面版界面：顶栏一行，左侧功能按钮，右侧书名，正文当前朗读段带浅金色底纹" loading="lazy" width="1400" height="926" />
-          <figcaption>博雅阅读桌面版：顶栏一行，余下宽度全给正文，当前朗读段带浅金色底纹</figcaption>
+          <figcaption>博雅阅读桌面版：顶栏一行，余下宽度全给正文，当前朗读段带浅金色底纹<span class="en-cap">Boya Reader for Windows: a single-row toolbar, the rest of the width given to the text, with the current spoken paragraph tinted pale gold.</span></figcaption>
         </figure>
 
-        <h3>一、打开书</h3>
+        <h3>一、打开书<span class="en-sub">1. Opening a book</span></h3>
         <p>顶部「文件」打开单个书稿：</p>
+        <p class="en-block">Use "File" in the top bar to open a single manuscript:</p>
         <table class="fmt">
-          <thead><tr><th>格式</th><th>适用场景</th></tr></thead>
+          <thead><tr><th>格式 Format</th><th>适用场景 When to use</th></tr></thead>
           <tbody>
-            <tr><td>EPUB</td><td>电子书，带章节结构，可用目录跳转</td></tr>
-            <tr><td>DOCX</td><td>Word 文档，保留标题层级</td></tr>
-            <tr><td>PDF</td><td>扫描件与排版稿，逐页渲染</td></tr>
-            <tr><td>TXT</td><td>纯文本，最轻</td></tr>
-            <tr><td>Markdown</td><td>笔记与写作稿</td></tr>
-            <tr><td>HTML</td><td>从网页另存的长文</td></tr>
+            <tr><td>EPUB</td><td>电子书，带章节结构，可用目录跳转<span class="en-cell">E-book with chapter structure and table-of-contents navigation</span></td></tr>
+            <tr><td>DOCX</td><td>Word 文档，保留标题层级；表格按原样还原，含合并单元格<span class="en-cell">Word document with heading hierarchy; tables, including merged cells, are reproduced as-is</span></td></tr>
+            <tr><td>PDF</td><td>扫描件与排版稿，逐页渲染<span class="en-cell">Scanned or fixed-layout documents rendered page by page</span></td></tr>
+            <tr><td>TXT</td><td>纯文本，最轻<span class="en-cell">Plain text, the lightest option</span></td></tr>
+            <tr><td>Markdown</td><td>笔记与写作稿<span class="en-cell">Notes and writing drafts</span></td></tr>
+            <tr><td>HTML</td><td>从网页另存的长文<span class="en-cell">Long-form pages saved from the web</span></td></tr>
           </tbody>
         </table>
         <p>顶部「书库」是另一种用法：选一个文件夹，程序会把里面的书按子目录分类列出来，点击左侧竖条即可换书。文件夹路径会被记住，下次打开自动恢复上次的书与位置。</p>
+        <p class="en-block">"Library" is the other way in: choose a folder and the app lists its books by subdirectory; click the left rail to switch. The folder path is remembered, and the last book and position are restored on reopening.</p>
         <p>也可以直接把书稿文件拖进窗口，或在系统里双击已关联的文件。</p>
+        <p class="en-block">You can also drag a manuscript into the window, or double-click an associated file in your system.</p>
 
-        <h3>二、朗读</h3>
+        <h3>二、朗读<span class="en-sub">2. Reading aloud</span></h3>
         <p>点「▶ 朗读」，程序从你<strong>当前正在看的那一段</strong>开始往下读，不是从头。这一点很重要——读到一半去泡茶，回来接着点，不会又听见开头。</p>
+        <p class="en-block">Click "▶ Read" and playback starts from <strong>the paragraph you are currently viewing</strong>, not from the beginning. This matters: step away for tea, come back and click again, and you will not hear the opening all over again.</p>
         <p>读起来后按钮变成「朗读中」，再点它、或点旁边的「停止」，都会停下。停下后再点「朗读」，从停下的地方接着读。</p>
+        <p class="en-block">Once playing, the button changes to "Reading"; click it again or click "Stop" to pause. Clicking "Read" afterwards resumes from where you stopped.</p>
         <p><strong>只读一种语言</strong>：「读中」「读英」只读中文段或只读英文段，中英对照的书用得上——想只听译文、或只听原文，各点各的。同样从当前段落往下读。</p>
+        <p class="en-block"><strong>One language only</strong>: "Chinese only" and "English only" read just that language's paragraphs — useful for bilingual books when you want to hear only the translation or only the original. Both also start from the current paragraph.</p>
         <p><strong>跟随高亮</strong>：朗读时当前段落带一层浅金色底纹，页面自动滚到这一句。这个跟随是固定开启的。我曾给它做过开关，后来想明白了：朗读时看不见读到哪儿，才是真正的问题；不跟随没有任何使用场景。所以开关已撤掉——屏幕上总能看到声音在哪儿。</p>
+        <p class="en-block"><strong>Follow highlight</strong>: the current paragraph is tinted pale gold and the page scrolls to keep it in view. This is always on. I once added a switch for it, then realized not seeing where the voice is was the real problem, and there was no scenario for turning it off. The switch is gone — you can always see where the reading is.</p>
         <p><strong>点读</strong>：双击正文里任意一句话，弹出小菜单，可以把那一句单独念给你听，还能临时换音色试听。试完不满意就换回来，不会改掉设置里的默认音色。</p>
+        <p class="en-block"><strong>Tap to read</strong>: double-click any sentence in the text to open a small menu that reads that sentence alone, with an option to audition another voice temporarily. Reverting leaves your default voice settings untouched.</p>
         <p><strong>语速</strong>：六档，0.8× 到 2.0×。改了立刻生效，不用等下一句，也不用重头读。</p>
+        <p class="en-block"><strong>Speed</strong>: six steps from 0.8× to 2.0×. Changes take effect immediately, without waiting for the next sentence or restarting.</p>
 
-        <h3>三、调音色</h3>
+        <h3>三、调音色<span class="en-sub">3. Choosing voices</span></h3>
         <figure class="shot">
           <img src="/images/boya-pc-settings.jpg" alt="博雅阅读设置面板：字号、中文语音与英文语音分两行、语速、菜单语言" loading="lazy" width="1400" height="926" />
-          <figcaption>设置面板：字号、中英文音色分两行各管各语种、语速、菜单语言</figcaption>
+          <figcaption>设置面板：字号、中英文音色分两行各管各语种、语速、菜单语言<span class="en-cap">Settings: font size, separate Chinese and English voice rows, reading speed, and interface language.</span></figcaption>
         </figure>
         <p>音色在「设置」里选，分「中文语音」「英文语音」两行，各管各的语种。这看起来是小事，其实是中英对照书的关键：按段落自动切换，中文段用中文音色、英文段用英文音色。此前整篇只判定一次语种、只用一个音色，英文段被中文音色念出来，听感很差。</p>
+        <p class="en-block">Voices are chosen in Settings, in separate Chinese and English rows, each governing its own language. This seems minor but is essential for bilingual books: the app switches by paragraph, using a Chinese voice for Chinese text and an English voice for English text. Earlier versions decided the language once for the whole book, so English passages were read by a Chinese voice and sounded terrible.</p>
         <p><strong>离线通道</strong>（不联网，朗读文本不外发）：</p>
+        <p class="en-block"><strong>Offline channels</strong> (no network access; spoken text never leaves the device):</p>
         <ul class="rules">
-          <li><strong>系统语音</strong>（默认）：走 Windows 标准语音接口，音色就是系统「语音属性」里那几个。不联网，兼容性最好。</li>
-          <li><strong>SAPI5 直调</strong>：在设置里勾选后启用。能用到系统语音属性里的<strong>全部</strong>音色，包括通过第三方适配器接入的自然语音。为什么要这条路——WebView2 出于成本考虑关闭了讲述人的自然语音，普通网页接口只能看到老式音色；程序直接调 SAPI5 才能看到全部。</li>
+          <li><strong>系统语音</strong>（默认）：走 Windows 标准语音接口，音色就是系统「语音属性」里那几个。不联网，兼容性最好。<span class="en-block"><strong>System voices</strong> (default): through the standard Windows speech interface, using the voices listed in Speech Properties. Offline and most compatible.</span></li>
+          <li><strong>SAPI5 直调</strong>：在设置里勾选后启用。能用到系统语音属性里的<strong>全部</strong>音色，包括通过第三方适配器接入的自然语音。为什么要这条路——WebView2 出于成本考虑关闭了讲述人的自然语音，普通网页接口只能看到老式音色；程序直接调 SAPI5 才能看到全部。<span class="en-block"><strong>Direct SAPI5</strong>: enable via the checkbox in Settings. Exposes <strong>all</strong> voices registered in Speech Properties, including natural voices added through a third-party adapter. The reason: WebView2 disables Narrator's natural voices for cost reasons, so ordinary web APIs only see legacy voices; calling SAPI5 directly reveals the full list.</span></li>
         </ul>
         <p><strong>想要更自然的音色</strong>：默认的系统音色听久了会腻。可在系统层面安装走 SAPI5 接口调用的第三方自然语音，然后在设置里勾选「SAPI5 直调」。装好后音色列表里会多出它们，自然语音前面带 ★ 标记。这条路是开放的：程序不检测、不安装、不介入，只把入口留给你。</p>
+        <p class="en-block"><strong>For a more natural voice</strong>: the default system voices wear thin over time. You may install a third-party natural voice pack that registers through SAPI5, then tick "Direct SAPI5" in Settings. Those voices appear in the list, with natural ones marked ★. The app neither detects nor installs nor interferes — it simply leaves the door open.</p>
 
-        <h3>四、笔记与进度</h3>
+        <h3>四、笔记与进度<span class="en-sub">4. Notes and progress</span></h3>
         <p>「笔记」里三样东西：续读位置、书签、划重点，点任意一条都能跳回去。</p>
+        <p class="en-block">"Notes" holds three things: resume position, bookmarks, and highlights; click any entry to jump back.</p>
         <ul class="rules">
-          <li><strong>书签</strong>：把当前位置存为书签。</li>
-          <li><strong>重点</strong>：先选中正文再点，可以把那段话记下来。</li>
-          <li><strong>导出重点</strong>：把这本书的全部重点导成 Markdown（.md），方便搬到笔记软件或交给 AI 工具继续用。</li>
+          <li><strong>书签</strong>：把当前位置存为书签。<span class="en-block"><strong>Bookmark</strong>: save the current position.</span></li>
+          <li><strong>重点</strong>：先选中正文再点，可以把那段话记下来。<span class="en-block"><strong>Highlight</strong>: select text in the body, then click to save the passage.</span></li>
+          <li><strong>导出重点</strong>：把这本书的全部重点导成 Markdown（.md），方便搬到笔记软件或交给 AI 工具继续用。<span class="en-block"><strong>Export highlights</strong>: export all highlights from the book as Markdown (.md), ready to move into a notes app or an AI tool.</span></li>
         </ul>
         <p>朗读位置、书签、重点都<strong>按书分别保存</strong>。下次打开同一本书，自动回到上次的地方。</p>
+        <p class="en-block">Playback position, bookmarks, and highlights are all <strong>saved per book</strong>. Reopening the same book returns you to where you left off.</p>
 
-        <h3>五、其他</h3>
+        <h3>五、其他<span class="en-sub">5. Essentials</span></h3>
         <p><strong>息屏</strong>：开启后朗读时允许系统关闭屏幕，省电，适合睡前或通勤时听；再点一次退出。</p>
+        <p class="en-block"><strong>Screen off</strong>: lets the system dim or turn off the display while reading aloud, saving power for bedtime or commuting; click again to exit.</p>
         <p><strong>正文字号</strong>：只改阅读正文的大小，不改界面。宽屏上版心宽度自适应，默认窗口约四十五字一行，拉伸窗口跟着变。</p>
-        <p><strong>菜单语言</strong>：默认跟随系统，也可以指定中文或英文。</p>
+        <p class="en-block"><strong>Text size</strong>: changes only the reading text, not the interface. The measure adapts to the window width — about 45 Chinese characters per line by default, expanding as you widen the window.</p>
+        <p><strong>菜单语言</strong>：默认跟随系统，也可以指定中文或英文；安卓版另内置十二种离线界面语言（简、繁、英、日、韩、法、德、西、葡、印地、俄、阿拉伯），系统语言命中即用，清单外回退英文。</p>
+        <p class="en-block"><strong>Interface language</strong>: follows the system by default, with Chinese or English selectable on Windows. The Android build bundles twelve offline interface languages (Simplified Chinese, Traditional Chinese, English, Japanese, Korean, French, German, Spanish, Portuguese, Hindi, Russian, Arabic), matching the system language when available and falling back to English otherwise.</p>
         <figure class="shot">
           <img src="/images/boya-pc-help.jpg" alt="博雅阅读设置面板底部内嵌的使用说明，可展开查看五个章节" loading="lazy" width="1400" height="926" />
-          <figcaption>同样的说明也内嵌在设置面板底部，随时可查，离线可用</figcaption>
+          <figcaption>同样的说明也内嵌在设置面板底部，随时可查，离线可用<span class="en-cap">The same guide is embedded at the bottom of Settings, available offline at any time.</span></figcaption>
         </figure>
 
-        <h3>六、界面上的一点心思</h3>
+        <h3>六、界面上的一点心思<span class="en-sub">6. A small design choice</span></h3>
         <p>顶栏是一行。左边是固定的功能按钮，右边紧接着当前书名，余下的宽度全给书名，长了自动截断成省略号。</p>
+        <p class="en-block">The toolbar is a single row: fixed action buttons on the left, followed immediately by the current book title, with all remaining width given to it and long titles truncated with an ellipsis.</p>
         <p>这样做是因为屏幕宽度有限，也是宝贵的。顶栏原来占两行，改一行省下的那点高度，刚好够多读一行正文。</p>
+        <p class="en-block">Screen width is limited and worth respecting. The toolbar once took two rows; collapsing it to one saved just enough height for one more line of text.</p>
 
-        <h3>七、版本与渠道</h3>
-        <p>桌面版当前为 <strong>0.2.7</strong>，通过 Microsoft Store 分发，在商店搜索「博雅阅读」安装；纯离线、零统计、免费、无广告。安卓版当前为 <strong>1.6.20</strong>（内测），单 APK 一百八十多 KB，提供软件门户、蓝奏云、GitHub 三路下载，三路是同一个安装包。</p>
+        <h3>七、版本与渠道<span class="en-sub">7. Versions and channels</span></h3>
+        <p>桌面版当前为 <strong>0.2.7</strong>，通过 Microsoft Store 分发，在商店搜索「博雅阅读」安装；纯离线、零统计、免费、无广告。安卓版当前为 <strong>1.6.20</strong>（内测），单 APK 一百八十多 KB，提供软件门户、蓝奏云、GitHub 三路下载，三路是同一个安装包（185,282 B，蓝奏云提取码 <code>gxi3</code>）。更早的 Android 设备另有按机型适配的老机定制版，写信说明机型与系统版本即可。</p>
+        <p class="en-block">The Windows desktop build is <strong>0.2.7</strong>, distributed through Microsoft Store — search for "博雅阅读" (Boya Reader); completely offline, zero telemetry, free and ad-free. The Android build is <strong>1.6.20</strong> (beta), a single APK just over 180 KB available from the software portal, Lanzou Cloud, and GitHub — all three serve the same 185,282-byte package (Lanzou code <code>gxi3</code>). Older Android devices can use a legacy build tailored to the model; write in with your device model and OS version.</p>
         <p>双版本详情、格式对照与下载入口见<a href="https://boya-soft.traesite.cn/reader.html" target="_blank" rel="noopener">博雅软件门户 · 双版本与下载</a>。</p>
+        <p class="en-block">For both versions, format comparisons, and download links, see <a href="https://boya-soft.traesite.cn/reader.html" target="_blank" rel="noopener">Boya Software Portal · Versions and Installation</a>.</p>
         <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-text">◆</span></div>
       </section>
 
       <section id="inkwell">
         <h2>博雅编修<span class="en">Boya Editor</span></h2>
         <p>旧称「墨页编辑器」。「编修」旧为官名，掌编纂国史、实录，也泛指编纂修订；借它做名字，取的是「编纂修订」的本义。从 docx、epub、txt、md 导入文字，在安静的编辑器里写、改、校对，DOCX 原格式导出改字而保留原排版，也可导出符合规范的 EPUB 3.3 或 HTML。纯前端运行，草稿与稿件只保存在本机浏览器（IndexedDB），不上传服务器；清理浏览器数据会一并删除草稿。</p>
+        <p class="en-block">Formerly called Inkwell. "Bianxiu" was an old official title for compilers of dynastic histories and court records, and broadly means compiling and revising; the name takes that plain sense. Import docx, epub, txt, or md, write, edit, and proofread in a quiet editor, then export in original-format DOCX — preserving the original layout while writing back your changes — or as standards-compliant EPUB 3.3 or HTML. Everything runs in the browser: drafts and manuscripts stay in your local browser storage (IndexedDB) and are never uploaded. Clearing browser data will delete your drafts.</p>
         <p>DOCX 导入只把基础结构带进编辑视图，文本框、分栏、页眉页脚、批注修订等复杂排版不显示，但导出选「原格式 DOCX」会原样保留它们，只写回改过的文字（Web 端没有 Word 排版引擎，精确分栏与页眉页脚的分页行为可能略有差异）。<strong>本在线轻量级编辑器适合随手修改在阅读书稿中临时发现的小错误，不适合长篇写作及版面或格式复杂的文稿，重要文档谨慎使用。</strong></p>
-        <p class="card-link"><a href="https://boya-soft.traesite.cn/editor/" target="_blank" rel="noopener">打开博雅编修 ↗</a></p>
+        <p class="en-block">DOCX import brings only basic structure into the editing view; text boxes, columns, headers and footers, and tracked changes are not displayed, but choosing "Original-format DOCX" on export preserves them and writes back only the text you changed (there is no Word layout engine in the browser, so exact column and header/footer pagination may differ slightly). <strong>This lightweight online editor suits small corrections spotted while reading, not long-form writing or documents with complex layouts; use care with important files.</strong></p>
+        <p class="card-link"><a href="https://boya-soft.traesite.cn/editor/" target="_blank" rel="noopener">打开博雅编修 ↗</a><span>Open Boya Editor ↗</span></p>
+        <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-text">◆</span></div>
+      </section>
+
+      <section id="updates">
+        <h2>最近更新<span class="en">Recent updates</span></h2>
+        <p>博雅阅读桌面版详见<a href="https://www.microsoft.com/store/search?q=%E5%8D%9A%E9%9B%85%E9%98%85%E8%AF%BB" target="_blank" rel="noopener">Microsoft Store</a>，安卓版详见<a href="https://github.com/songsir-hub/tf-html-reader/releases/tag/v1.6.20" target="_blank" rel="noopener">GitHub 发布页</a>。</p>
+        <p class="en-block">For the Windows desktop build, see <a href="https://www.microsoft.com/store/search?q=%E5%8D%9A%E9%9B%85%E9%98%85%E8%AF%BB" target="_blank" rel="noopener">Microsoft Store</a>; for Android, see the <a href="https://github.com/songsir-hub/tf-html-reader/releases/tag/v1.6.20" target="_blank" rel="noopener">GitHub release</a>.</p>
+        <ul class="updates">
+          <li>
+            <span class="up-date">2026-12-28</span>
+            <span class="up-text"><strong>博雅点读</strong>：官网新增在线入口，内置《新概念英语》1997/1985 版 8 册 559 课，支持逐句点读、跟读循环、中英对照。<span class="en-block"><strong>Boya Point-Reading</strong>: new online entry on the portal, with 8 books and 559 lessons of New Concept English (1997/1985 editions), sentence-by-sentence playback, repeat loops, and bilingual text.</span></span>
+          </li>
+          <li>
+            <span class="up-date">2026-12-28</span>
+            <span class="up-text"><strong>博雅编修</strong>：链接与资源地址改走协议白名单，拦掉 <code>javascript:</code> 等危险地址，图片类 <code>data:</code> 地址单独放行。<span class="en-block"><strong>Boya Editor</strong>: links and resource URLs now pass a protocol allowlist, blocking dangerous schemes such as <code>javascript:</code> while permitting image-only <code>data:</code> URLs.</span></span>
+          </li>
+          <li>
+            <span class="up-date">2026-12-27</span>
+            <span class="up-text"><strong>博雅编修</strong>：新增 DOCX 原格式导出（改字保留原排版），支持 Markdown 表格导入与导出。<span class="en-block"><strong>Boya Editor</strong>: added original-format DOCX export (edit text, keep layout), plus Markdown table import and export.</span></span>
+          </li>
+        </ul>
+        <p class="quick-start">不确定哪款适合你？先看 <a href="https://boya-soft.traesite.cn/appendix.html" target="_blank" rel="noopener">30 秒演示</a>，或直接 <a href="https://boya-soft.traesite.cn/reader.html" target="_blank" rel="noopener">下载安卓体验版</a>。</p>
+        <p class="en-block">Not sure which tool fits? Watch a <a href="https://boya-soft.traesite.cn/appendix.html" target="_blank" rel="noopener">30-second demo</a>, or <a href="https://boya-soft.traesite.cn/reader.html" target="_blank" rel="noopener">download the Android beta</a>.</p>
         <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-text">◆</span></div>
       </section>
 
       <section id="works">
         <h2>作品索引<span class="en">Works</span></h2>
         <p>这里将来收录可以公开分享的自制卡包。条目由 <a href="works.json">works.json</a> 驱动，一条一行，只记版本、作者、许可与反馈入口，不放音频本体。演示视频与三本无版权问题的试读样书见<a href="https://boya-soft.traesite.cn/appendix.html" target="_blank" rel="noopener">门户附录 ↗</a>。</p>
+        <p class="en-block">This index will eventually list self-made content packs that can be shared openly. Entries are driven by <a href="works.json">works.json</a>, one line each, recording only version, author, license, and feedback contact — never the audio itself. Demo videos and three copyright-clear sample books are in the <a href="https://boya-soft.traesite.cn/appendix.html" target="_blank" rel="noopener">portal appendix ↗</a>.</p>
         <ul class="works" id="works-list" aria-live="polite"></ul>
-        <p class="empty" id="works-empty">眼下还是空的。三处卡包副本尚未收敛成一份权威源，上游基线与许可清单也还在整理；整理完之前不开放作品提交，先把话说清楚，免得日后扯皮。</p>
+        <p class="empty" id="works-empty">眼下还是空的。三处卡包副本尚未收敛成一份权威源，上游基线与许可清单也还在整理；整理完之前不开放作品提交，先把话说清楚，免得日后扯皮。<span class="en-block">Empty for now. Three copies of the content packs have yet to converge into one authoritative source, and the upstream baseline and license list are still being sorted out. Submissions stay closed until then — better to say so plainly now than argue later.</span></p>
         <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-text">◆</span></div>
       </section>
 
       <section id="join">
         <h2>参与与边界<span class="en">Taking part</span></h2>
         <p>建议、报错，或想推荐一份值得做成卡包的公有领域文本，可以到 <a href="https://github.com/songsir-hub/songsir-hub.github.io/issues" target="_blank" rel="noopener noreferrer">Issues</a> 留一句，标题写上作品名即可，也可写信至 <a href="mailto:boyaware@qq.com">boyaware@qq.com</a>。等基线补齐，这里会按 <code>manifest.json</code> 的字段开放作品提交。</p>
+        <p class="en-block">For suggestions, bug reports, or public-domain texts worth turning into a content pack, leave a note in <a href="https://github.com/songsir-hub/songsir-hub.github.io/issues" target="_blank" rel="noopener noreferrer">Issues</a> with the work's title, or write to <a href="mailto:boyaware@qq.com">boyaware@qq.com</a>. Once the baseline is complete, submissions will open according to the <code>manifest.json</code> fields.</p>
         <ul class="rules">
-          <li>只收自己录的朗读与原创字幕、公有领域文本，以及已明确授权可再分发的内容；第三方教材和原版录音不进这个池子。</li>
-          <li>每个卡包自带署名与许可说明，改一版升一次版本号。</li>
-          <li>阅读器不内置内容市场，书库不托管大体积音频；阅读器与编修本地优先，不联网、不要账号。</li>
-          <li>反馈留在可检索的地方，不建群，也不做需要天天照看的渠道。</li>
+          <li>只收自己录的朗读与原创字幕、公有领域文本，以及已明确授权可再分发的内容；第三方教材和原版录音不进这个池子。<span class="en-block">Only self-recorded readings and original subtitles, public-domain texts, and content explicitly licensed for redistribution; third-party textbooks and original recordings are excluded.</span></li>
+          <li>每个卡包自带署名与许可说明，改一版升一次版本号。<span class="en-block">Each pack carries its own attribution and license notice, with a version bump for every revision.</span></li>
+          <li>阅读器不内置内容市场，书库不托管大体积音频；阅读器与编修本地优先，不联网、不要账号。<span class="en-block">The reader has no built-in content marketplace, and the library does not host large audio files; the reader and editor are local-first, with no network access and no accounts.</span></li>
+          <li>反馈留在可检索的地方，不建群，也不做需要天天照看的渠道。<span class="en-block">Feedback stays in searchable places; no chat groups, and no channels requiring daily attendance.</span></li>
         </ul>
         <p class="note">播放器代码来自开源项目 iChochy/NCE，按 MIT 许可随包保留授权文件与致谢；许可只覆盖代码，不覆盖课文、录音与字幕。此处为技术说明，非法律意见。</p>
+        <p class="en-block">The player code derives from the open-source project iChochy/NCE, with its MIT license and attribution retained in the package; that license covers the code only, not the lesson texts, recordings, or subtitles. This is a technical note, not legal advice.</p>
       </section>
 
-      <p class="source-note">© 2026 博雅小筑 · 松朗　·　<a href="/">回主页</a>　·　<a href="/posts/">读文章</a>　·　<a href="https://boya-soft.traesite.cn/dian/" target="_blank" rel="noopener">在线点读 ↗</a>　·　<a href="https://boya-soft.traesite.cn/editor/" target="_blank" rel="noopener">博雅编修 ↗</a>　·　<a href="https://boya-soft.traesite.cn" target="_blank" rel="noopener">软件门户 ↗</a></p>
+      <p class="source-note">© 2026 博雅小筑 · 松朗　·　<a href="/">回主页</a>　·　<a href="/posts/">读文章</a>　·　<a href="https://boya-soft.traesite.cn/dian/" target="_blank" rel="noopener">在线点读 ↗</a>　·　<a href="https://boya-soft.traesite.cn/editor/" target="_blank" rel="noopener">博雅编修 ↗</a>　·　<a href="https://boya-soft.traesite.cn" target="_blank" rel="noopener">软件门户 ↗</a><span class="en-foot">© 2026 Boya Xiaozhu · Songsir · <a href="/">Home</a> · <a href="/posts/">Articles</a> · <a href="https://boya-soft.traesite.cn/dian/" target="_blank" rel="noopener">Point-Reading ↗</a> · <a href="https://boya-soft.traesite.cn/editor/" target="_blank" rel="noopener">Boya Editor ↗</a> · <a href="https://boya-soft.traesite.cn" target="_blank" rel="noopener">Software Portal ↗</a></span></p>
     </div>
   </main>
 
@@ -464,8 +596,8 @@
           li.appendChild(text('span', 'w-meta', [w.author, w.version, w.license, w.source, w.updated].filter(Boolean).join(' · ')));
           var links = document.createElement('span');
           links.className = 'w-links';
-          if (safeHref(w.entry)) { links.appendChild(link(w.entry, '打开')); links.appendChild(document.createTextNode('　')); }
-          if (safeHref(w.feedback)) links.appendChild(link(w.feedback, '反馈'));
+          if (safeHref(w.entry)) { links.appendChild(link(w.entry, '打开 / Open')); links.appendChild(document.createTextNode('　')); }
+          if (safeHref(w.feedback)) links.appendChild(link(w.feedback, '反馈 / Feedback'));
           if (links.childNodes.length) li.appendChild(links);
           list.appendChild(li);
         });
@@ -473,7 +605,7 @@
       fetch('works.json', { cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(render)
-        .catch(function () { empty.textContent = '索引暂时读不出来，稍后再试；也可以直接到 Issues 留言。'; });
+        .catch(function () { empty.textContent = '索引暂时读不出来，稍后再试；也可以直接到 Issues 留言。 / Index unavailable for now; please try again later or leave a note in Issues.'; });
     })();
   </script>
 </body>
