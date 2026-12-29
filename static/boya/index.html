@@ -72,6 +72,29 @@
       line-height: 1.35;
       color: var(--ink);
     }
+    /* ── 博雅之璧页头：背景层按全站 hero 同比例固定高度，内容层不撑高背景 ──
+       全站 custom.css 的 header.cover.bg-top:not(.hero-home) > div{min-height:max(38vw,35rem)}
+       会命中本页 .hero-title-block 导致 header 过高、cover 左右裁切，此处显式隔离。 */
+    .hero-boya { position: relative; background: #2a2620; }
+    .hero-boya > div { min-height: 0 !important; }
+    .hero-boya-bg,
+    .hero-boya > .bg-black-40 {
+      position: absolute; left: 0; right: 0; top: 0;
+      height: max(38vw, 35rem);
+    }
+    .hero-boya-bg {
+      background-image: url('/images/background.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-color: #2a2620;
+      z-index: 0;
+    }
+    .hero-boya > .bg-black-40 { z-index: 1; }
+    @media screen and (max-width: 768px) {
+      .hero-boya-bg,
+      .hero-boya > .bg-black-40 { height: max(38vw, 60vh); }
+    }
     /* ── 博雅作品页标题：浮于主图中部偏上，避开玉璧主体 ── */
     .hero-title-block{
       position: relative; z-index: 1;
@@ -287,8 +310,9 @@
 <body>
 
   <!-- 页面头：菜单与标题同浮于博雅之璧背景图上（黑遮罩+白字），与站内首页/文章页 hero 一致 -->
-  <header class="cover bg-top hero-boya" style="position:relative; background-image: url('/images/background.jpg'); background-size: cover; background-position: center 48%; background-repeat: no-repeat; background-color:#2a2620; padding: 2.4rem 1.5rem 1.8rem; min-height: 120px;">
-    <div class="bg-black-40" style="position:absolute; inset:0; z-index:0;"></div>
+  <header class="cover hero-boya" style="position:relative; padding: 2.4rem 1.5rem 1.8rem;">
+    <div class="hero-boya-bg" aria-hidden="true"></div>
+    <div class="bg-black-40"></div>
     <!-- 顶部菜单（已并入 header 背景图内，与全站 fold 在图上）：与 site-navigation.html 同结构，
          品牌 SongSir'BLOG + 四栏下拉（科创发展/历史文化/修身养性/博雅作品）+ 社交图标 -->
     <nav class="pv3 ph3 ph4-ns" role="navigation" style="position:relative; z-index:2;">
